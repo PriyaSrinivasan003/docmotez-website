@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+﻿import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import {
   ShieldCheck,
@@ -23,7 +23,7 @@ import {
 } from 'lucide-react'
 import ECGLine from '../components/ECGLine'
 
-// Deep comparative matrix: DOC MOTEZ vs Traditional Clinics vs Generic Telehealth
+// Deep comparative matrix: DocMotez vs Traditional Clinics vs Generic Telehealth
 const comparisonRows = [
   {
     feature: 'Physician Credential Verification',
@@ -63,29 +63,6 @@ const comparisonRows = [
   },
 ]
 
-const clinicalCaseStudies = [
-  {
-    category: 'Acute Cardiology Triage',
-    patient: 'Robert M., 58 • Atlanta, GA',
-    situation: 'Experienced sudden uncharacteristic palpitations and mild breathlessness at 9:00 PM.',
-    intervention: 'Connected to Dr. Vance via DocMötez teleconsultation within 4 minutes. Real-time ECG telemetry sync identified paroxysmal supraventricular tachycardia (SVT), triggering an expedited direct transfer to partner hospital catheterization lab.',
-    outcome: 'Successful ablation procedure performed the following morning. Zero myocardial injury.',
-  },
-  {
-    category: 'Pediatric Chronic Asthma Management',
-    patient: 'Lucas T. (Age 7) • Dallas, TX',
-    situation: 'Frequent school absenteeism and emergency inhaler reliance due to uncoordinated prescriptions.',
-    intervention: 'Dr. Reynolds synthesized 3 years of scattered pediatric clinic notes into the DocMötez digital EHR, adjusted controller therapy, and activated daily automated peak-flow reminders.',
-    outcome: 'Zero ER visits in 14 months; school attendance improved to 99%.',
-  },
-  {
-    category: 'Multi-Department Clinic Operations',
-    patient: 'Oakwood Clinical Associates (14 Consulting Physicians)',
-    situation: 'Overcrowded waiting rooms and staff burnout from manual paper charts and scheduling conflicts.',
-    intervention: 'Deployed DocMötez Clinic Management & Smart Queue Triage modules across all 3 facility branches.',
-    outcome: 'Clinic throughput surged by 38%, patient wait times plummeted by 64%, and revenue collection cycle cut in half.',
-  },
-]
 
 export default function WhyChooseUsPage() {
   return (
@@ -99,8 +76,8 @@ export default function WhyChooseUsPage() {
               <span>THE CLINICAL ADVANTAGE</span>
             </div>
             <h1 className="page-banner-title heading-playfair">
-              Why Patients & Doctors <br />
-              <span className="highlight-text-royal">Trust DOC MOTEZ.</span>
+              Why Doctors & Patients <br />
+              <span className="highlight-text-royal">Trust DocMotez.</span>
             </h1>
             <p className="page-banner-subtitle">
               We did not build another generic tele-doctor app. We engineered a robust,
@@ -200,7 +177,7 @@ export default function WhyChooseUsPage() {
               <span>OBJECTIVE CLINICAL COMPARISON</span>
             </div>
             <h2 className="section-title-large heading-playfair">
-              How DOC MOTEZ Sets a New Standard
+              How DocMotez Sets a New Standard
             </h2>
             <p className="section-desc-center">
               Compare our verified physician ecosystem against traditional legacy clinics
@@ -214,7 +191,7 @@ export default function WhyChooseUsPage() {
               <div className="comp-col-docmotez">
                 <div className="docmotez-badge-header">
                   <span className="dot-gold"></span>
-                  <strong>DOC MOTEZ</strong>
+                  <strong>DocMotez</strong>
                 </div>
               </div>
               <div className="comp-col-other">Legacy Clinic Systems</div>
@@ -245,48 +222,6 @@ export default function WhyChooseUsPage() {
                 </div>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Real Clinical Case Studies */}
-      <section className="case-studies-section">
-        <div className="container">
-          <div className="section-head-center">
-            <div className="subhead-pill">
-              <span className="gold-dot"></span>
-              <span>MEASURABLE OUTCOMES</span>
-            </div>
-            <h2 className="section-title-large heading-playfair">
-              Clinical Case Studies & Patient Narratives
-            </h2>
-            <p className="section-desc-center">
-              Real healthcare challenges solved through prompt specialist intervention and integrated medical records.
-            </p>
-          </div>
-
-          <div className="case-studies-grid">
-            {clinicalCaseStudies.map((cs) => (
-              <div key={cs.category} className="case-study-card">
-                <div className="cs-category-badge">{cs.category}</div>
-                <h4 className="cs-patient-label">{cs.patient}</h4>
-
-                <div className="cs-block">
-                  <div className="cs-label">Clinical Scenario</div>
-                  <p className="cs-text">{cs.situation}</p>
-                </div>
-
-                <div className="cs-block">
-                  <div className="cs-label gold-label">DocMötez Intervention</div>
-                  <p className="cs-text">{cs.intervention}</p>
-                </div>
-
-                <div className="cs-block cs-outcome-block">
-                  <div className="cs-label green-label">Measured Clinical Result</div>
-                  <p className="cs-text font-600">{cs.outcome}</p>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>
@@ -333,7 +268,7 @@ export default function WhyChooseUsPage() {
               <div className="security-action-col">
                 <div className="security-action-box">
                   <HeartPulse size={36} className="text-gold mb-16" />
-                  <h3 className="s-box-title">Partner with DocMötez Today</h3>
+                  <h3 className="s-box-title">Partner with DocMotez Today</h3>
                   <p className="s-box-sub">
                     Available directly for patients seeking verified medical consultations and
                     clinics modernizing their healthcare infrastructure.

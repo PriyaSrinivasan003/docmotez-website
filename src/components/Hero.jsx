@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+﻿import { motion } from 'framer-motion'
 import {
   ShieldCheck,
   CheckCircle2,
@@ -44,7 +44,7 @@ export default function Hero() {
           </h1>
 
           <p className="hero-subtitle">
-            <strong>DOC MOTEZ</strong> bridges the gap between top board-certified doctors,
+            <strong>DocMotez</strong> bridges the gap between top board-certified doctors,
             modern clinical institutions, and patients. Experience synchronized electronic
             health records, instant appointments, and teleconsultations designed around clinical accuracy.
           </p>
@@ -111,7 +111,7 @@ export default function Hero() {
             {/* High Resolution Professional Doctor Photography */}
             <img
               src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=960&auto=format&fit=crop"
-              alt="Professional Clinical Specialist - DOC MOTEZ"
+              alt="Professional Clinical Specialist - DocMotez"
               className="doctor-main-photo"
             />
 

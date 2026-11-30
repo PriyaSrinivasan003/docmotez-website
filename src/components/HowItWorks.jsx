@@ -1,11 +1,11 @@
-import { motion } from 'framer-motion'
+﻿import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 
 const steps = [
   {
     step: '01',
     title: 'Download the App',
-    description: 'Get DocMötez from the Play Store — available for both patients and doctors.',
+    description: 'Get DocMotez from the Play Store — available for both doctors and patients.',
     emoji: '📱',
     color: '#2B7CB3',
   },
@@ -51,7 +51,7 @@ const HowItWorks = () => {
             <span className="text-gradient">4 Simple Steps</span>
           </h2>
           <p className="section-subtitle">
-            From download to consultation, DocMötez makes the entire process
+            From download to consultation, DocMotez makes the entire process
             seamless and intuitive.
           </p>
         </motion.div>

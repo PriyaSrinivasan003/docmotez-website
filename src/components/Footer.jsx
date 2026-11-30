@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom'
-import { FaInstagram, FaYoutube, FaFacebook, FaLinkedin, FaGooglePlay } from 'react-icons/fa'
-import { ShieldCheck, Mail, ArrowUpRight, PhoneCall, MapPin } from 'lucide-react'
+﻿import { Link } from 'react-router-dom'
+import { FaInstagram, FaYoutube, FaFacebook, FaLinkedin, FaGooglePlay, FaApple } from 'react-icons/fa'
+import { ShieldCheck, Mail, PhoneCall, MapPin } from 'lucide-react'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
@@ -12,59 +12,31 @@ export default function Footer() {
         <div className="footer-main-grid">
           {/* Column 1: Brand Info */}
           <div className="footer-brand-col">
-            <Link to="/" className="footer-logo-link" aria-label="DocMötez Home">
+            <Link to="/" className="footer-logo-link" aria-label="DocMotez Home">
               <div className="footer-logo-badge">
                 <img
                   src="/logo.png"
-                  alt="DocMötez - Your Trusted Clinical Partner"
+                  alt="DocMotez - Your Trusted Clinical Partner"
                   className="footer-brand-logo"
                 />
               </div>
             </Link>
 
             <p className="footer-brand-mission">
-              <strong>DOC MOTEZ</strong> unifies verified medical specialists, modern clinics,
-              and patients into a synchronized clinical healthcare ecosystem.
+              <strong>DocMotez</strong> is India's leading digital healthcare and clinical management platform, providing integrated solutions for teleconsultation, AI-powered appointment scheduling, e-prescriptions, pharmacy management, and patient billing. Built for doctors, patients, hospitals, and healthcare facilities across India.
             </p>
 
             <div className="footer-social-row">
-              <a
-                href="https://www.instagram.com/docmotez?cnvx=MWV3YTltdXhrazdwYw=="
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-social-btn"
-                aria-label="DocMötez on Instagram"
-              >
+              <a href="https://www.instagram.com/docmotez?cnvx=MWV3YTltdXhrazdwYw==" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="DocMotez on Instagram">
                 <FaInstagram size={18} />
               </a>
-
-              <a
-                href="https://youtube.com/@docmotez-n5b?si=n6K6ykwA6BNQZLVi"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-social-btn"
-                aria-label="DocMötez on YouTube"
-              >
+              <a href="https://youtube.com/@docmotez-n5b?si=n6K6ykwA6BNQZLVi" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="DocMotez on YouTube">
                 <FaYoutube size={18} />
               </a>
-
-              <a
-                href="https://www.facebook.com/docmotez"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-social-btn"
-                aria-label="DocMötez on Facebook"
-              >
+              <a href="https://www.facebook.com/docmotez" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="DocMotez on Facebook">
                 <FaFacebook size={18} />
               </a>
-
-              <a
-                href="https://www.linkedin.com/company/docmotez"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-social-btn"
-                aria-label="DocMötez on LinkedIn"
-              >
+              <a href="https://www.linkedin.com/company/docmotez" target="_blank" rel="noopener noreferrer" className="footer-social-btn" aria-label="DocMotez on LinkedIn">
                 <FaLinkedin size={18} />
               </a>
             </div>
@@ -83,40 +55,47 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Official Applications */}
+          {/* Column 3: Official Applications — Doctor first, then Patient */}
           <div className="footer-links-col">
             <h4 className="footer-col-title">Mobile Applications</h4>
-            <div className="footer-apps-stack">
-              <a
-                href="https://play.google.com/store/apps/details?id=com.docmotez.patient"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-app-card"
-              >
-                <FaGooglePlay className="text-gold flex-shrink-0" size={18} />
-                <div className="footer-app-card-text">
-                  <span className="app-sub">ANDROID GOOGLE PLAY</span>
-                  <span className="app-name">DocMötez Patient App</span>
-                </div>
-                <ArrowUpRight size={14} className="app-arrow" />
-              </a>
 
-              <a
-                href="https://play.google.com/store/apps/details?id=com.docmotez.doctor"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-app-card footer-app-card-gold"
-              >
-                <FaGooglePlay className="text-royal flex-shrink-0" size={18} />
-                <div className="footer-app-card-text">
-                  <span className="app-sub">CLINICIAN CONSOLE</span>
-                  <span className="app-name">DocMötez Doctor App</span>
+            <p className="footer-app-group-label">Doctor App</p>
+            <div className="footer-badge-buttons">
+              <a href="https://play.google.com/store/apps/details?id=com.docmotez.doctor" target="_blank" rel="noopener noreferrer" className="footer-store-badge">
+                <FaGooglePlay size={22} />
+                <div className="footer-store-badge-text">
+                  <span className="footer-store-sup">GET IT ON</span>
+                  <strong className="footer-store-main">Google Play</strong>
                 </div>
-                <ArrowUpRight size={14} className="app-arrow" />
+              </a>
+              <a href="https://apps.apple.com/in/app/docmotez-doctor/id6738863082" target="_blank" rel="noopener noreferrer" className="footer-store-badge">
+                <FaApple size={24} />
+                <div className="footer-store-badge-text">
+                  <span className="footer-store-sup">DOWNLOAD ON THE</span>
+                  <strong className="footer-store-main">App Store</strong>
+                </div>
               </a>
             </div>
 
-            <div className="footer-security-pill">
+            <p className="footer-app-group-label" style={{ marginTop: '14px' }}>Patient App</p>
+            <div className="footer-badge-buttons">
+              <a href="https://play.google.com/store/apps/details?id=com.docmotez.patient" target="_blank" rel="noopener noreferrer" className="footer-store-badge">
+                <FaGooglePlay size={22} />
+                <div className="footer-store-badge-text">
+                  <span className="footer-store-sup">GET IT ON</span>
+                  <strong className="footer-store-main">Google Play</strong>
+                </div>
+              </a>
+              <a href="https://apps.apple.com/in/app/docmotez-patient/id6737776631" target="_blank" rel="noopener noreferrer" className="footer-store-badge">
+                <FaApple size={24} />
+                <div className="footer-store-badge-text">
+                  <span className="footer-store-sup">DOWNLOAD ON THE</span>
+                  <strong className="footer-store-main">App Store</strong>
+                </div>
+              </a>
+            </div>
+
+            <div className="footer-security-pill" style={{ marginTop: '16px' }}>
               <ShieldCheck size={16} className="text-gold flex-shrink-0" />
               <span>HIPAA Compliant & 256-Bit Encrypted Architecture</span>
             </div>
@@ -159,14 +138,14 @@ export default function Footer() {
         {/* Bottom Legal Bar */}
         <div className="footer-bottom-bar">
           <div className="copyright-text">
-            &copy; {currentYear} DOC MOTEZ. All Rights Reserved.
+            &copy; {currentYear} DocMotez. All Rights Reserved.
           </div>
           <div className="footer-legal-links">
-            <Link to="/about">Clinical Governance</Link>
+            <Link to="/privacy-policy">Privacy Policy</Link>
             <span className="dot-sep">•</span>
-            <Link to="/why-choose-us">Security & Compliance</Link>
+            <Link to="/terms">Terms &amp; Conditions</Link>
             <span className="dot-sep">•</span>
-            <Link to="/contact">Emergency Notice</Link>
+            <Link to="/contact">Contact Us</Link>
           </div>
         </div>
       </div>

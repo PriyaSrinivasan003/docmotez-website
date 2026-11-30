@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Star, ShieldCheck, MapPin, Calendar, Clock, Video, CheckCircle2 } from 'lucide-react'
 
@@ -66,7 +66,7 @@ export default function DoctorProfiles() {
             <span className="highlight-text-royal">Medical Specialists.</span>
           </h2>
           <p className="section-desc-center">
-            Every physician on the DOC MOTEZ platform undergoes multi-tier credential verification,
+            Every physician on the DocMotez platform undergoes multi-tier credential verification,
             ensuring high clinical competency, verifiable licensing, and patient-first medical care.
           </p>
         </div>
@@ -80,7 +80,7 @@ export default function DoctorProfiles() {
             <CheckCircle2 size={20} className="text-green" />
             <div>
               <strong>Appointment Request Transmitted</strong>
-              <p>Connecting to {selectedDoctor?.name}'s clinic calendar via DOC MOTEZ engine.</p>
+              <p>Connecting to {selectedDoctor?.name}'s clinic calendar via DocMotez engine.</p>
             </div>
           </motion.div>
         )}

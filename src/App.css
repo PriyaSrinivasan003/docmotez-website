@@ -1,6 +1,6 @@
-/* =================================================================
-   DOC MOTEZ - OFFICIAL BRAND DESIGN SYSTEM STYLESHEET
-   Brand Identity: DOC MOTEZ
+﻿/* =================================================================
+   DOCMOTEZ - OFFICIAL BRAND DESIGN SYSTEM STYLESHEET
+   Brand Identity: DOCMOTEZ
    Tagline: Your Trusted Clinical Partner
    Royal Blue: #277CB9 | Medical Gold: #EBA71E | Deep Navy: #172C3B
    Pure White: #FFFFFF | Ice Blue: #F2F7FC | Soft Gold: #FDF7E9
@@ -103,6 +103,21 @@
   display: flex;
   align-items: center;
   gap: 6px;
+}
+
+.top-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--slate-300);
+  text-decoration: none;
+  font-size: 0.75rem;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.top-contact-item:hover {
+  color: var(--medical-gold);
 }
 
 .top-social-links {
@@ -293,7 +308,7 @@
 
 /* ================= 2. PAGE BANNERS (ABOUT, SERVICES, ETC.) ================= */
 .page-banner-section {
-  padding-top: 155px;
+  padding-top: 180px;
   padding-bottom: 50px;
   background: linear-gradient(180deg, var(--ice-blue) 0%, rgba(242, 247, 252, 0.4) 70%, var(--pure-white) 100%);
   position: relative;
@@ -1091,8 +1106,48 @@
 
 .about-mission-section {
   padding: 80px 0;
-  background-color: var(--ice-blue);
-  background: linear-gradient(165deg, var(--ice-blue) 0%, #EBF5FD 50%, #E5F1FA 100%);
+  background: var(--pure-white);
+}
+
+/* Mission / Vision / Goal dark navy cards */
+.mvg-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.mvg-card {
+  background: var(--royal-blue);
+  border-radius: 16px;
+  padding: 36px 32px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mvg-icon {
+  color: var(--medical-gold);
+  flex-shrink: 0;
+}
+
+.mvg-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--pure-white);
+  margin: 0;
+}
+
+.mvg-text {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.78);
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .mvg-cards-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .mission-grid {
@@ -2870,11 +2925,24 @@
   max-width: 580px;
 }
 
+.download-app-group {
+  margin-bottom: 20px;
+}
+
+.download-app-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 10px;
+}
+
 .download-buttons-cluster {
   display: flex;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 32px;
+  margin-bottom: 0;
 }
 
 .btn-store-badge {
@@ -2930,9 +2998,23 @@
   font-weight: 500;
 }
 
+.download-app-screenshot-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.download-app-screenshot {
+  max-height: 540px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 48px rgba(0,0,0,0.4));
+}
+
 .download-visual-col {
   display: flex;
   justify-content: center;
+  align-items: center;
 }
 
 .phone-mockup-clinical {
@@ -3169,6 +3251,64 @@
   flex-direction: column;
   gap: 10px;
   margin-bottom: 16px;
+}
+
+.footer-app-group-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  color: var(--medical-gold);
+  text-transform: uppercase;
+  margin: 0 0 8px 0;
+}
+
+.footer-badge-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-store-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  text-decoration: none;
+  color: #111;
+  transition: all 0.22s ease;
+}
+
+.footer-store-badge:hover {
+  background: var(--pure-white);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+}
+
+.footer-store-badge svg {
+  flex-shrink: 0;
+  color: #111;
+}
+
+.footer-store-badge-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-store-sup {
+  font-size: 0.58rem;
+  letter-spacing: 0.4px;
+  color: #333;
+  line-height: 1;
+}
+
+.footer-store-main {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #111;
+  line-height: 1.3;
 }
 
 .footer-app-card {
@@ -3450,7 +3590,7 @@
     display: block;
   }
   .page-banner-section {
-    padding-top: 100px;
+    padding-top: 130px;
   }
   .hero-section {
     padding-top: 100px;
@@ -5002,7 +5142,7 @@
 .hero-slider-section {
   position: relative;
   width: 100%;
-  margin-top: 0;
+  margin-top: 107px;
   isolation: isolate;
 }
 

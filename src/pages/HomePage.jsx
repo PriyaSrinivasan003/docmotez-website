@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+﻿import { useState, useEffect, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import docmotezLogo from '../assets/logo.png'
@@ -24,7 +24,6 @@ import {
 } from 'lucide-react'
 import { FaGooglePlay } from 'react-icons/fa'
 import ECGLine from '../components/ECGLine'
-import DashboardShowcase from '../components/DashboardShowcase'
 import TrustMetrics from '../components/TrustMetrics'
 import DownloadSection from '../components/DownloadSection'
 
@@ -87,7 +86,7 @@ export default function HomePage() {
               {/* Subtitle */}
               <p className="hero-overlay-sub">
                 Connect with trusted doctors, book appointments<br />
-                and manage your healthcare journey with Doc Motez.
+                and manage your healthcare journey with DocMotez.
               </p>
 
               {/* Feature row */}
@@ -124,19 +123,19 @@ export default function HomePage() {
 
           </div>
 
-        </div>
+          {/* Dot indicators — inside track so bottom:24px anchors to slides area */}
+          <div className="hero-slider-dots">
+            {heroSlides.map((_, idx) => (
+              <button
+                key={idx}
+                className={`hero-dot ${idx === activeSlide ? 'hero-dot-active' : ''}`}
+                onClick={() => setActiveSlide(idx)}
+                aria-label={`Slide ${idx + 1}`}
+              />
+            ))}
+          </div>
 
-        {/* Dot indicators */}
-        <div className="hero-slider-dots">
-          {heroSlides.map((_, idx) => (
-            <button
-              key={idx}
-              className={`hero-dot ${idx === activeSlide ? 'hero-dot-active' : ''}`}
-              onClick={() => setActiveSlide(idx)}
-              aria-label={`Slide ${idx + 1}`}
-            />
-          ))}
-        </div>
+        </div>{/* end hero-slides-track */}
 
         {/* Arrow controls */}
         <button
@@ -160,10 +159,6 @@ export default function HomePage() {
 
         {/* ECG divider below */}
         <div className="hero-ecg-divider">
-          <div className="ecg-label">
-            <span className="gold-dot"></span>
-            <span>LIVE CLINICAL TELEMETRY STREAM • SYNCHRONIZED HEALTHCARE ECOSYSTEM</span>
-          </div>
           <ECGLine height={45} />
         </div>
       </section>
@@ -177,7 +172,7 @@ export default function HomePage() {
               <span>STANDARDS OF MEDICAL CARE</span>
             </div>
             <h2 className="section-title-large heading-playfair">
-              How DOC MOTEZ Transforms Your Healthcare Journey
+              How DocMotez Transforms Your Healthcare Journey
             </h2>
             <p className="section-desc-center">
               Designed by medical professionals to eliminate administrative delays, diagnostic errors,
@@ -284,9 +279,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Live SaaS Dashboard Showcase */}
-      <DashboardShowcase />
-
       {/* 5. Trust Metrics */}
       <TrustMetrics />
 
@@ -300,11 +292,11 @@ export default function HomePage() {
                 <span>CLINICAL BENCHMARK</span>
               </span>
               <h2 className="heading-playfair teaser-heading">
-                Why 50,000+ Patients and 500+ Doctors Rely on DOC MOTEZ
+                Why 50,000+ Patients and 500+ Doctors Rely on DocMotez
               </h2>
               <p className="teaser-body">
                 Unlike generic teleconsultation apps that use anonymous medical assistants,
-                DOC MOTEZ provides direct access to fully licensed senior specialists with verified
+                DocMotez provides direct access to fully licensed senior specialists with verified
                 clinical credentials and hospital privileges.
               </p>
               <div className="teaser-actions">

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import {
@@ -33,7 +33,7 @@ const clinicalArticles = [
       Cardiovascular disease remains the leading cause of preventable morbidity worldwide. While conventional assessments rely on periodic clinic blood pressure readings, modern continuous telemetry and longitudinal patient tracking reveal far more nuanced prognostic indicators.
 
       ### The Significance of Resting Heart Rate Variability
-      Recent clinical trials emphasize that sustained baseline tachycardia (resting rates consistently exceeding 80 BPM in non-athletes) strongly correlates with heightened sympathetic tone and vascular endothelial stiffness. When patients log their telemetry daily into an integrated EHR like DocMötez, cardiologists can detect micro-fluctuations in heart rate variability (HRV) that signal autonomic dysfunction long before clinical hypertension manifests.
+      Recent clinical trials emphasize that sustained baseline tachycardia (resting rates consistently exceeding 80 BPM in non-athletes) strongly correlates with heightened sympathetic tone and vascular endothelial stiffness. When patients log their telemetry daily into an integrated EHR like DocMotez, cardiologists can detect micro-fluctuations in heart rate variability (HRV) that signal autonomic dysfunction long before clinical hypertension manifests.
 
       ### Key Biomarkers Beyond Basic Lipid Profiles
       A standard lipid panel provides only a partial diagnostic window. Comprehensive preventive cardiology now integrates:
@@ -61,8 +61,8 @@ const clinicalArticles = [
       ### The Siloed Clinic Trap
       Historically, clinics maintained isolated on-premise servers. A patient visiting an independent cardiologist had no streamlined mechanism to transfer their neurological workup or routine metabolic panels. Patients were forced to remember complex drug names or carry incomplete paper printouts.
 
-      ### The DocMötez Interoperability Standard
-      By adhering to HL7 FHIR (Fast Healthcare Interoperability Resources) and bank-grade 256-bit AES encryption, DocMötez establishes a unified longitudinal patient chart:
+      ### The DocMotez Interoperability Standard
+      By adhering to HL7 FHIR (Fast Healthcare Interoperability Resources) and bank-grade 256-bit AES encryption, DocMotez establishes a unified longitudinal patient chart:
       - **Instant E-Rx Interaction Checks:** Prevents dangerous contraindications when multi-specialty doctors prescribe concomitant therapies.
       - **Diagnostic Lab Deduplication:** Eliminates unnecessary repeat blood draws, reducing healthcare costs and patient anxiety.
       - **Consent-Governed Telehealth Transfer:** Grants consulting physicians temporary, cryptographically verified access to historical imaging and surgical reports.
@@ -77,7 +77,7 @@ const clinicalArticles = [
     category: 'Telemedicine',
     readTime: '5 Min Read',
     date: 'November 12, 2026',
-    author: 'DocMötez Clinical Advisory Board',
+    author: 'DocMotez Clinical Advisory Board',
     authorTitle: 'Multi-Specialty Review Panel',
     image: 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?q=80&w=800&auto=format&fit=crop',
     excerpt: 'Clear, evidence-based triage criteria to help patients decide between rapid virtual consultations and hands-on physical examinations.',
@@ -95,7 +95,7 @@ const clinicalArticles = [
       - **Severe Abdominal Pain:** Requires direct physical palpation for peritoneal signs and acute abdomen workup.
       - **Trauma & Suspected Fractures:** Necessitates immediate radiographic X-ray imaging and splinting.
 
-      DocMötez incorporates smart triage questioning prior to every appointment to seamlessly steer patients to the safest clinical venue.
+      DocMotez incorporates smart triage questioning prior to every appointment to seamlessly steer patients to the safest clinical venue.
     `,
   },
   {
@@ -112,7 +112,7 @@ const clinicalArticles = [
       Early childhood healthcare lays the foundation for lifelong physical and psychological resilience. For modern parents, navigating complex immunization schedules and developmental screening timelines can feel overwhelming.
 
       ### Automated Immunization Tracking
-      Missed or delayed vaccinations leave infants vulnerable to preventable infectious diseases. Within the DocMötez family health portal, parents receive automated push notifications calibrated to CDC and AAP immunization schedules, ensuring timely visits for DTaP, MMR, and rotavirus immunizations without calendar confusion.
+      Missed or delayed vaccinations leave infants vulnerable to preventable infectious diseases. Within the DocMotez family health portal, parents receive automated push notifications calibrated to CDC and AAP immunization schedules, ensuring timely visits for DTaP, MMR, and rotavirus immunizations without calendar confusion.
 
       ### Developmental Screening Milestones
       Between ages 6 months and 3 years, early identification of motor delay, speech hesitancy, or neurodevelopmental differences drastically alters therapeutic outcomes. Through structured parent-completed questionnaires on the app, pediatricians can review developmental milestone markers prior to regular well-child checkups.
@@ -150,7 +150,7 @@ export default function BlogPage() {
             </div>
             <h1 className="page-banner-title heading-playfair">
               The Medical Journal of <br />
-              <span className="highlight-text-royal">DOC MOTEZ.</span>
+              <span className="highlight-text-royal">DocMotez.</span>
             </h1>
             <p className="page-banner-subtitle">
               Evidence-based medical publications, clinical case commentaries, and healthcare
@@ -307,7 +307,7 @@ export default function BlogPage() {
               <div className="article-medical-disclaimer">
                 <CheckCircle2 size={18} className="text-gold flex-shrink-0" />
                 <span>
-                  <strong>Clinical Notice:</strong> Articles published in the DOC MOTEZ Journal are intended for informational and educational purposes. They do not constitute formal medical diagnosis. Consult a verified physician on the DocMötez app for individual medical decisions.
+                  <strong>Clinical Notice:</strong> Articles published in the DocMotez Journal are intended for informational and educational purposes. They do not constitute formal medical diagnosis. Consult a verified physician on the DocMotez app for individual medical decisions.
                 </span>
               </div>
 

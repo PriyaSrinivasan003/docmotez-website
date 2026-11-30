@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi'
 
@@ -6,14 +6,14 @@ const testimonials = [
   {
     name: 'Ananya Krishnan',
     role: 'Patient',
-    text: 'DocMötez made it so easy to find a great cardiologist near me. I booked an appointment in minutes and the entire experience was seamless. Highly recommend!',
+    text: 'DocMotez made it so easy to find a great cardiologist near me. I booked an appointment in minutes and the entire experience was seamless. Highly recommend!',
     avatar: '👩',
     rating: 5,
   },
   {
     name: 'Dr. Vikram Singh',
     role: 'Cardiologist',
-    text: 'As a doctor, DocMötez has streamlined my practice management tremendously. The scheduling system is intuitive and patients love the easy booking process.',
+    text: 'As a doctor, DocMotez has streamlined my practice management tremendously. The scheduling system is intuitive and patients love the easy booking process.',
     avatar: '👨‍⚕️',
     rating: 5,
   },
@@ -27,7 +27,7 @@ const testimonials = [
   {
     name: 'Dr. Fatima Hassan',
     role: 'Dermatologist',
-    text: 'DocMötez has helped me reach more patients who need dermatological care. The platform is well-designed and the support team is incredibly responsive.',
+    text: 'DocMotez has helped me reach more patients who need dermatological care. The platform is well-designed and the support team is incredibly responsive.',
     avatar: '👩‍⚕️',
     rating: 5,
   },

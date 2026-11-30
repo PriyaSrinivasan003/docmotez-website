@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+﻿import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import {
   ShieldCheck,
@@ -39,7 +39,7 @@ const leadershipTeam = [
     name: 'Dr. Sarah Al-Mansoor',
     role: 'Head of Clinical Governance & Triage',
     credentials: 'MD, FAAN, Consultant Neurologist',
-    bio: 'Over 14 years in academic neurology and health informatics. Directs the DOC MOTEZ clinical audit committee and clinician licensing credentialing board.',
+    bio: 'Over 14 years in academic neurology and health informatics. Directs the DocMotez clinical audit committee and clinician licensing credentialing board.',
     image: 'https://images.unsplash.com/photo-1594824813583-b5413346b026?q=80&w=700&auto=format&fit=crop',
     affiliations: 'Royal College of Physicians (UK) Fellow',
   },
@@ -62,7 +62,7 @@ export default function AboutPage() {
           {/* Background image — right half doctors photo */}
           <img
             src="/about-hero-banner.png"
-            alt="DocMötez Medical Team"
+            alt="DocMotez Medical Team"
             className="about-hero-banner-bg"
           />
 
@@ -72,7 +72,7 @@ export default function AboutPage() {
               {/* Pill tag */}
               <div className="about-hero-pill">
                 <span className="about-hero-pill-dot"></span>
-                <span>About DOC MOTEZ</span>
+                <span>About DocMotez</span>
               </div>
 
               {/* Main heading */}
@@ -88,7 +88,7 @@ export default function AboutPage() {
 
               {/* Description */}
               <p className="about-hero-desc">
-                Bridging the gap between patients and doctors<br />
+                Bridging the gap between doctors and patients<br />
                 with innovation, care and trust.
               </p>
 
@@ -178,70 +178,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 3. Our Clinical Origin & Problem Statement */}
-      <section className="about-origin-section">
-        <div className="container">
-          <div className="origin-grid">
-            <div className="origin-text-col">
-              <span className="subhead-pill">
-                <span className="gold-dot"></span>
-                <span>THE CLINICAL DILEMMA</span>
-              </span>
-              <h2 className="section-title-large heading-playfair">
-                Healthcare Should Not Be a Maze of Disconnected Portals.
-              </h2>
-              <p className="lead-paragraph">
-                For decades, medical delivery has been burdened by silos: patients retain paper records,
-                clinics operate antiquated on-premise servers, and telemedicine platforms rely on
-                unvetted gig-economy practitioners.
-              </p>
-              <p className="body-paragraph">
-                At <strong>DOC MOTEZ</strong>, our purpose is singular: to serve as your lifelong clinical partner.
-                We combine rigorous physician accreditation, real-time longitudinal Electronic Health Records (EHR),
-                and responsive multi-channel care (both physical in-clinic visits and encrypted telehealth).
-              </p>
-
-              <div className="origin-key-points">
-                <div className="key-point-row">
-                  <CheckCircle2 size={18} className="text-royal" />
-                  <div>
-                    <strong>100% Board-Certified Verification:</strong> Zero non-credentialed assistants.
-                  </div>
-                </div>
-                <div className="key-point-row">
-                  <CheckCircle2 size={18} className="text-gold" />
-                  <div>
-                    <strong>Interoperable Medical Records:</strong> Diagnostic tests and prescriptions synchronized safely.
-                  </div>
-                </div>
-                <div className="key-point-row">
-                  <CheckCircle2 size={18} className="text-royal" />
-                  <div>
-                    <strong>Transparent Care Delivery:</strong> Complete price clarity and zero hidden fees.
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="origin-visual-col">
-              <div className="origin-image-container">
-                <img
-                  src="https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=900&auto=format&fit=crop"
-                  alt="Modern Clinical Consultation Suite"
-                  className="origin-image"
-                />
-                <div className="origin-float-badge">
-                  <Award size={24} className="text-gold" />
-                  <div>
-                    <h4 className="float-badge-title">ISO 27001 Certified</h4>
-                    <p className="float-badge-desc">Bank-grade EHR data protection</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* 3. Mission, Vision & Goal Cards */}
       <section className="about-mission-section">
@@ -256,15 +192,14 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div className="mission-grid mission-grid-3col">
+          <div className="mvg-cards-grid">
             {/* Mission */}
-            <div className="mission-card">
-              <div className="mission-icon-box">
-                <Target size={28} />
+            <div className="mvg-card">
+              <div className="mvg-icon">
+                <Target size={36} />
               </div>
-              <div className="mission-card-label">Mission</div>
-              <h3 className="mission-title">What Drives Us</h3>
-              <p className="mission-text">
+              <h3 className="mvg-title">Mission</h3>
+              <p className="mvg-text">
                 DocMotez is committed to developing innovative tools and platforms that bridge
                 communication gaps between healthcare providers, pharmacists, and patients,
                 fostering collaboration and improving the overall quality of healthcare delivery.
@@ -272,30 +207,28 @@ export default function AboutPage() {
             </div>
 
             {/* Vision */}
-            <div className="mission-card mission-card-gold">
-              <div className="mission-icon-box gold-icon-box">
-                <HeartHandshake size={28} />
+            <div className="mvg-card">
+              <div className="mvg-icon">
+                <HeartHandshake size={36} />
               </div>
-              <div className="mission-card-label mission-card-label-gold">Vision</div>
-              <h3 className="mission-title">Where We're Headed</h3>
-              <p className="mission-text">
+              <h3 className="mvg-title">Vision</h3>
+              <p className="mvg-text">
                 To revolutionize healthcare communication, creating a seamlessly connected
                 ecosystem that enhances patient care and outcomes.
               </p>
             </div>
 
             {/* Goal */}
-            <div className="mission-card mission-card-blue">
-              <div className="mission-icon-box mission-icon-box-blue">
-                <Flag size={28} />
+            <div className="mvg-card">
+              <div className="mvg-icon">
+                <Flag size={36} />
               </div>
-              <div className="mission-card-label mission-card-label-blue">Goal</div>
-              <h3 className="mission-title">What We're Building</h3>
-              <p className="mission-text">
+              <h3 className="mvg-title">Goal</h3>
+              <p className="mvg-text">
                 DocMotez aims to implement integrated communication platforms that connect
                 healthcare providers, Patient-Centric Care, pharmacists, and patients
-                seamlessly — enhancing information sharing to improve patient safety,
-                streamlining prescription management, and empowering patients with easy
+                seamlessly. Our goals include enhancing information sharing to improve patient
+                safety, streamlining prescription management, and empowering patients with easy
                 access to their healthcare information.
               </p>
             </div>
@@ -400,44 +333,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 5. Leadership & Clinical Advisory Board */}
-      <section className="about-leadership-section">
-        <div className="container">
-          <div className="section-head-center">
-            <div className="subhead-pill">
-              <span className="gold-dot"></span>
-              <span>CLINICAL GOVERNANCE</span>
-            </div>
-            <h2 className="section-title-large heading-playfair">
-              Led by Respected Medical Practitioners
-            </h2>
-            <p className="section-desc-center">
-              Our clinical advisory board ensures that every technological feature built directly
-              enhances doctor-patient relationships and upholds the highest medical ethics.
-            </p>
-          </div>
-
-          <div className="leadership-grid">
-            {leadershipTeam.map((leader) => (
-              <div key={leader.name} className="leader-card">
-                <div className="leader-photo-wrapper">
-                  <img src={leader.image} alt={leader.name} className="leader-photo" />
-                  <div className="leader-cred-badge">{leader.credentials}</div>
-                </div>
-                <div className="leader-content">
-                  <h3 className="leader-name">{leader.name}</h3>
-                  <div className="leader-role">{leader.role}</div>
-                  <p className="leader-bio">{leader.bio}</p>
-                  <div className="leader-affiliations">
-                    <GraduationCap size={15} className="text-royal" />
-                    <span>{leader.affiliations}</span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* 5. Core Values */}
       <section className="about-values-section">
@@ -464,7 +359,7 @@ export default function AboutPage() {
               },
               {
                 title: 'Clinical Equity & Inclusivity',
-                desc: 'Accessible across multiple devices and languages, DocMötez is designed to serve diverse community healthcare needs.',
+                desc: 'Accessible across multiple devices and languages, DocMotez is designed to serve diverse community healthcare needs.',
               },
               {
                 title: 'Clinician Wellbeing',

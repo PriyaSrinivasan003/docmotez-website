@@ -1,6 +1,5 @@
-import { motion } from 'framer-motion'
-import { FaGooglePlay } from 'react-icons/fa'
-import { Smartphone, Check, ShieldCheck, HeartPulse } from 'lucide-react'
+﻿import { FaGooglePlay, FaApple } from 'react-icons/fa'
+import { Check } from 'lucide-react'
 
 export default function DownloadSection() {
   return (
@@ -12,51 +11,90 @@ export default function DownloadSection() {
             <div className="download-content-col">
               <div className="subhead-pill-white">
                 <span className="gold-dot"></span>
-                <span>OFFICIAL GOOGLE PLAYSTORE RELEASES</span>
+                <span>AVAILABLE ON GOOGLE PLAY & APP STORE</span>
               </div>
 
               <h2 className="download-title heading-playfair">
-                Download DOC MOTEZ <br />
+                Download DocMotez <br />
                 <span className="text-gold">Your Health In Your Hands.</span>
               </h2>
 
               <p className="download-body-text">
-                Experience the next standard of digital healthcare on your Android device.
+                Experience the next standard of digital healthcare on Android and iOS.
                 Whether you are a patient seeking rapid clinical care or a doctor managing your hospital
-                roster, install our verified applications directly from Google Play.
+                roster, install our verified applications from Google Play or the Apple App Store.
               </p>
 
-              {/* Download Buttons Dual Pack */}
-              <div className="download-buttons-cluster">
-                <a
-                  href="https://play.google.com/store/apps/details?id=com.docmotez.patient"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-gold-shine btn-store-badge"
-                >
-                  <div className="store-play-icon">
-                    <FaGooglePlay size={26} color="#EBA71E" />
-                  </div>
-                  <div className="store-btn-labels">
-                    <span className="store-sup">GET IT ON GOOGLE PLAY</span>
-                    <strong className="store-main">DocMötez Patient App</strong>
-                  </div>
-                </a>
+              {/* Doctor App */}
+              <div className="download-app-group">
+                <p className="download-app-label">DocMotez Doctor App</p>
+                <div className="download-buttons-cluster">
+                  <a
+                    href="https://play.google.com/store/apps/details?id=com.docmotez.doctor"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-gold-shine btn-store-badge btn-store-badge-gold"
+                  >
+                    <div className="store-play-icon">
+                      <FaGooglePlay size={24} color="#277CB9" />
+                    </div>
+                    <div className="store-btn-labels">
+                      <span className="store-sup">GET IT ON</span>
+                      <strong className="store-main">Google Play</strong>
+                    </div>
+                  </a>
 
-                <a
-                  href="https://play.google.com/store/apps/details?id=com.docmotez.doctor"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-gold-shine btn-store-badge btn-store-badge-gold"
-                >
-                  <div className="store-play-icon">
-                    <FaGooglePlay size={26} color="#277CB9" />
-                  </div>
-                  <div className="store-btn-labels">
-                    <span className="store-sup">GET IT ON GOOGLE PLAY</span>
-                    <strong className="store-main">DocMötez Doctor App</strong>
-                  </div>
-                </a>
+                  <a
+                    href="https://apps.apple.com/in/app/docmotez-doctor/id6738863082"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-gold-shine btn-store-badge btn-store-badge-gold"
+                  >
+                    <div className="store-play-icon">
+                      <FaApple size={26} color="#277CB9" />
+                    </div>
+                    <div className="store-btn-labels">
+                      <span className="store-sup">DOWNLOAD ON THE</span>
+                      <strong className="store-main">App Store</strong>
+                    </div>
+                  </a>
+                </div>
+              </div>
+
+              {/* Patient App */}
+              <div className="download-app-group">
+                <p className="download-app-label">DocMotez Patient App</p>
+                <div className="download-buttons-cluster">
+                  <a
+                    href="https://play.google.com/store/apps/details?id=com.docmotez.patient"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-gold-shine btn-store-badge"
+                  >
+                    <div className="store-play-icon">
+                      <FaGooglePlay size={24} color="#EBA71E" />
+                    </div>
+                    <div className="store-btn-labels">
+                      <span className="store-sup">GET IT ON</span>
+                      <strong className="store-main">Google Play</strong>
+                    </div>
+                  </a>
+
+                  <a
+                    href="https://apps.apple.com/in/app/docmotez-patient/id6737776631"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-gold-shine btn-store-badge"
+                  >
+                    <div className="store-play-icon">
+                      <FaApple size={26} color="#EBA71E" />
+                    </div>
+                    <div className="store-btn-labels">
+                      <span className="store-sup">DOWNLOAD ON THE</span>
+                      <strong className="store-main">App Store</strong>
+                    </div>
+                  </a>
+                </div>
               </div>
 
               {/* Badges list */}
@@ -76,42 +114,14 @@ export default function DownloadSection() {
               </div>
             </div>
 
-            {/* Right Column: Sleek Clinical Phone Frame */}
+            {/* Right Column: App Screenshot */}
             <div className="download-visual-col">
-              <div className="phone-mockup-clinical">
-                <div className="phone-screen-inner">
-                  <div className="phone-top-status">
-                    <img src="/logo.png" alt="DOC MOTEZ" className="phone-logo-header" />
-                  </div>
-
-                  <div className="phone-doctor-hero-card">
-                    <div className="phone-doc-head">
-                      <div className="pulse-circle"></div>
-                      <span>Telemedicine Online</span>
-                    </div>
-                    <h4>Dr. Alexander Vance</h4>
-                    <p>Cardiology Consultation Active</p>
-                    <div className="phone-vitals-pill">
-                      <HeartPulse size={14} className="text-royal" />
-                      <span>Syncing Vitals: 72 BPM Normal</span>
-                    </div>
-                  </div>
-
-                  <div className="phone-features-stack">
-                    <div className="phone-feature-tile">
-                      <div className="phone-tile-dot gold"></div>
-                      <span>Instant Calendar Slot Booking</span>
-                    </div>
-                    <div className="phone-feature-tile">
-                      <div className="phone-tile-dot blue"></div>
-                      <span>Encrypted Lab Diagnostic Scans</span>
-                    </div>
-                    <div className="phone-feature-tile">
-                      <div className="phone-tile-dot green"></div>
-                      <span>Digital Pharmacy E-Prescriptions</span>
-                    </div>
-                  </div>
-                </div>
+              <div className="download-app-screenshot-wrap">
+                <img
+                  src="/download-app-mockup.png"
+                  alt="DocMotez App"
+                  className="download-app-screenshot"
+                />
               </div>
             </div>
           </div>

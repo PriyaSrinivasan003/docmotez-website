@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+﻿import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import docmotezLogo from '../assets/logo.png'
@@ -11,7 +11,8 @@ import {
   Smartphone,
   ExternalLink,
 } from 'lucide-react'
-import { FaGooglePlay, FaInstagram, FaYoutube } from 'react-icons/fa'
+import { FaGooglePlay, FaInstagram, FaYoutube, FaFacebook, FaLinkedin } from 'react-icons/fa'
+import { Mail, MapPin } from 'lucide-react'
 
 // Matching exact navigation items from the user's uploaded reference image
 const navMenuItems = [
@@ -47,61 +48,41 @@ export default function Header() {
 
   return (
     <header className={`global-header-wrapper${isHome && !scrolled ? ' header-transparent' : ''}`}>
-      {/* 1. Official Deep Navy Top Bar (as featured in the user's reference image top edge) */}
+      {/* Top contact bar */}
       <div className="top-navy-bar">
         <div className="container top-navy-inner">
           <div className="top-bar-left">
-            <span className="top-status-indicator">
-              <span className="status-dot-gold"></span>
-              Clinical Server Status: <strong>Operating Normally (99.98%)</strong>
-            </span>
-            <span className="top-divider">|</span>
-            <span className="top-hotline">
+            <a href="tel:+919962515246" className="top-contact-item">
               <PhoneCall size={13} className="text-gold" />
-              Direct Clinical Inquiries: <a href="tel:+919962515246" style={{ color: 'inherit', textDecoration: 'none' }}><strong>+91 9962515246</strong></a>, <a href="tel:+919884715245" style={{ color: 'inherit', textDecoration: 'none' }}><strong>9884715245</strong></a>
+              <span>(+91) 9962515246, 9884715245</span>
+            </a>
+            <span className="top-divider">|</span>
+            <a href="mailto:info@docmotez.com" className="top-contact-item">
+              <Mail size={13} className="text-gold" />
+              <span>info@docmotez.com</span>
+            </a>
+            <span className="top-divider">|</span>
+            <span className="top-contact-item">
+              <MapPin size={13} className="text-gold" />
+              <span>3rd Floor, Kendy Plaza, Rasipuram, Namakkal.</span>
             </span>
           </div>
 
           <div className="top-bar-right">
             <div className="top-social-links">
-              <a
-                href="https://www.instagram.com/docmotez?cnvx=MWV3YTltdXhrazdwYw=="
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Instagram"
-                className="top-social-icon"
-              >
+              <a href="https://www.facebook.com/docmotez" target="_blank" rel="noopener noreferrer" className="top-social-icon" title="Facebook">
+                <FaFacebook size={13} />
+              </a>
+              <a href="https://www.linkedin.com/company/docmotez" target="_blank" rel="noopener noreferrer" className="top-social-icon" title="LinkedIn">
+                <FaLinkedin size={13} />
+              </a>
+              <a href="https://www.instagram.com/docmotez?cnvx=MWV3YTltdXhrazdwYw==" target="_blank" rel="noopener noreferrer" className="top-social-icon" title="Instagram">
                 <FaInstagram size={13} />
               </a>
-              <a
-                href="https://youtube.com/@docmotez-n5b?si=n6K6ykwA6BNQZLVi"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="YouTube"
-                className="top-social-icon"
-              >
+              <a href="https://youtube.com/@docmotez-n5b?si=n6K6ykwA6BNQZLVi" target="_blank" rel="noopener noreferrer" className="top-social-icon" title="YouTube">
                 <FaYoutube size={13} />
               </a>
             </div>
-            <span className="top-divider">|</span>
-            <a
-              href="https://play.google.com/store/apps/details?id=com.docmotez.patient"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="top-play-pill"
-            >
-              <FaGooglePlay size={11} className="text-gold" />
-              <span>Patient App</span>
-            </a>
-            <a
-              href="https://play.google.com/store/apps/details?id=com.docmotez.doctor"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="top-play-pill gold-pill"
-            >
-              <FaGooglePlay size={11} />
-              <span>Doctor App</span>
-            </a>
           </div>
         </div>
       </div>
@@ -109,8 +90,8 @@ export default function Header() {
       {/* 2. Main Navigation Bar with the exact uppercase labels and active gold highlight */}
       <div className={`main-navbar ${scrolled ? 'main-navbar-scrolled' : ''}`}>
         <div className="container main-navbar-container">
-          {/* Authentic DOC MOTEZ Logo */}
-          <Link to="/" className="brand-logo-container" aria-label="DOC MOTEZ Home">
+          {/* Authentic DocMotez Logo */}
+          <Link to="/" className="brand-logo-container" aria-label="DocMotez Home">
             <img
               src={docmotezLogo}
               alt="DOC MÖTEZ - Your Trusted Clinical Partner"

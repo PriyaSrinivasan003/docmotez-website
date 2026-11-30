@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import {
@@ -232,7 +232,7 @@ export default function ServicesPage() {
           {/* Full-width background image */}
           <img
             src="/services-hero-full.png"
-            alt="Our Services - DocMötez Clinical Ecosystem"
+            alt="Our Services - DocMotez Clinical Ecosystem"
             className="services-title-bg-img"
           />
 
@@ -242,7 +242,7 @@ export default function ServicesPage() {
               <div className="services-title-inner-content">
                 <div className="subhead-pill-white">
                   <span className="gold-dot"></span>
-                  <span>DOC MOTEZ HEALTHCARE SUITE</span>
+                  <span>DocMotez HEALTHCARE SUITE</span>
                 </div>
 
                 <h1 className="services-banner-h1 heading-playfair">
@@ -255,16 +255,6 @@ export default function ServicesPage() {
 
                 <div className="services-banner-actions">
                   <a
-                    href="https://play.google.com/store/apps/details?id=com.docmotez.patient"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-gold-shine btn-primary-blue banner-cta-btn"
-                  >
-                    <FaGooglePlay size={16} />
-                    <span>Download Patient App</span>
-                  </a>
-
-                  <a
                     href="https://play.google.com/store/apps/details?id=com.docmotez.doctor"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -272,6 +262,16 @@ export default function ServicesPage() {
                   >
                     <FaGooglePlay size={16} />
                     <span>Doctor Clinical App</span>
+                  </a>
+
+                  <a
+                    href="https://play.google.com/store/apps/details?id=com.docmotez.patient"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-gold-shine btn-primary-blue banner-cta-btn"
+                  >
+                    <FaGooglePlay size={16} />
+                    <span>Download Patient App</span>
                   </a>
                 </div>
               </div>
@@ -371,7 +371,7 @@ export default function ServicesPage() {
                       <div className="service-visual-aura"></div>
                       <img
                         src={service.image}
-                        alt={`DocMötez - ${service.title}`}
+                        alt={`DocMotez - ${service.title}`}
                         className="service-official-illustration"
                         onError={(e) => {
                           // Fallback to high quality medical photo if external hotlink is restricted
@@ -398,7 +398,7 @@ export default function ServicesPage() {
             <div className="official-cta-content">
               <span className="subhead-pill-white">
                 <span className="gold-dot"></span>
-                <span>DOC MOTEZ CLINICAL CARE</span>
+                <span>DocMotez CLINICAL CARE</span>
               </span>
 
               {/* Exact H6/H2 heading from docmotez.com/services/ */}
@@ -410,7 +410,7 @@ export default function ServicesPage() {
               <p className="official-cta-subtext">
                 Whether you are a patient seeking rapid specialized consultations, a physician
                 modernizing clinical schedules, or a hospital managing enterprise queues,
-                DocMötez provides end-to-end medical partnership.
+                DocMotez provides end-to-end medical partnership.
               </p>
 
               <div className="official-cta-button-cluster">

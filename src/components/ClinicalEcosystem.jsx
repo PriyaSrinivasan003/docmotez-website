@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+﻿import { motion } from 'framer-motion'
 import { UserCheck, Stethoscope, Building2, Check, ArrowRight } from 'lucide-react'
 
 const pillars = [
@@ -63,7 +63,7 @@ export default function ClinicalEcosystem() {
             <span className="highlight-text-royal">Built For Modern Medicine.</span>
           </h2>
           <p className="section-desc-center">
-            DOC MOTEZ aligns patient needs, clinical physician workflows, and healthcare
+            DocMotez aligns patient needs, clinical physician workflows, and healthcare
             institutional management into one cohesive technological infrastructure.
           </p>
         </div>

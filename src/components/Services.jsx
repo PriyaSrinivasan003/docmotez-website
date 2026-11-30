@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { motion } from 'framer-motion'
 import {
   CalendarCheck,
@@ -122,7 +122,7 @@ export default function Services() {
             <span className="highlight-text-royal">Engineered for Reliability.</span>
           </h2>
           <p className="section-desc-center">
-            As referenced from the official DocMötez services framework, every module is
+            As referenced from the official DocMotez services framework, every module is
             built to streamline clinical workflows for medical practitioners while providing
             transparent care for patients.
           </p>

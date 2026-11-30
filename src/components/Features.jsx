@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+﻿import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import {
   FiCalendar,
@@ -90,7 +90,7 @@ const Features = () => {
             <span className="text-gradient">Better Healthcare</span>
           </h2>
           <p className="section-subtitle">
-            DocMötez brings together powerful features designed to make healthcare
+            DocMotez brings together powerful features designed to make healthcare
             accessible, efficient, and personal for everyone.
           </p>
         </motion.div>

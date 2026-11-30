@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+﻿import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, ShieldCheck, ArrowRight, Smartphone } from 'lucide-react'
 
@@ -34,7 +34,7 @@ export default function Navbar() {
         <a href="#home" className="header-logo-link">
           <img
             src="/logo.png"
-            alt="DOC MOTEZ - Your Trusted Clinical Partner"
+            alt="DocMotez - Your Trusted Clinical Partner"
             className="brand-logo-img"
           />
         </a>
@@ -107,7 +107,7 @@ export default function Navbar() {
                   style={{ width: '100%' }}
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  <span>Download DocMötez App</span>
+                  <span>Download DocMotez App</span>
                   <ArrowRight size={16} />
                 </a>
               </div>

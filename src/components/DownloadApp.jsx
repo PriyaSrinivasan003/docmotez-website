@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+﻿import { motion } from 'framer-motion'
 import { FaGooglePlay } from 'react-icons/fa'
 
 const DownloadApp = () => {
@@ -23,7 +23,7 @@ const DownloadApp = () => {
             Take Control of Your Health Today
           </h2>
           <p className="download__subtitle">
-            Download DocMötez and experience healthcare the way it should be —
+            Download DocMotez and experience healthcare the way it should be —
             simple, accessible, and always available when you need it.
           </p>
 
@@ -72,7 +72,7 @@ const DownloadApp = () => {
           <div className="download__phone">
             <div className="download__phone-notch" />
             <div className="download__phone-screen">
-              <img src="/logo.png" alt="DocMötez App" className="download__phone-logo" />
+              <img src="/logo.png" alt="DocMotez App" className="download__phone-logo" />
               <p className="download__phone-tagline">Your Trusted Clinical Partner</p>
               <div className="download__phone-features">
                 <div className="download__phone-feature">📅 Book Appointments</div>

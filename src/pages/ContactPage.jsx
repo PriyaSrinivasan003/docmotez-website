@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { motion } from 'framer-motion'
 import {
   PhoneCall,
@@ -19,23 +19,23 @@ import ECGLine from '../components/ECGLine'
 
 const faqs = [
   {
-    q: 'How does DOC MOTEZ verify physician licenses and credentials?',
-    a: 'Every medical practitioner on DocMötez undergoes multi-tier primary source verification. Our clinical audit team checks medical council registrations, active board certifications, malpractice histories, and verified hospital clinical privileges before granting consulting access.',
+    q: 'How does DocMotez verify physician licenses and credentials?',
+    a: 'Every medical practitioner on DocMotez undergoes multi-tier primary source verification. Our clinical audit team checks medical council registrations, active board certifications, malpractice histories, and verified hospital clinical privileges before granting consulting access.',
   },
   {
     q: 'Is my personal health information (EHR) compliant with HIPAA?',
-    a: 'Yes. All patient records, teleconsultation audio/video packets, diagnostic scans, and e-prescriptions are protected using 256-bit AES encryption at rest and TLS 1.3 in transit. DocMötez adheres strictly to HIPAA privacy regulations and never sells or monetizes patient health data.',
+    a: 'Yes. All patient records, teleconsultation audio/video packets, diagnostic scans, and e-prescriptions are protected using 256-bit AES encryption at rest and TLS 1.3 in transit. DocMotez adheres strictly to HIPAA privacy regulations and never sells or monetizes patient health data.',
   },
   {
-    q: 'Can I use DocMötez for both physical clinic visits and online video consultations?',
-    a: 'Absolutely. DocMötez allows you to schedule appointments at brick-and-mortar hospital clinics or conduct secure HD video appointments from anywhere. In-clinic visits benefit from our smart triage queue, which notifies you exactly when to enter the doctor room.',
+    q: 'Can I use DocMotez for both physical clinic visits and online video consultations?',
+    a: 'Absolutely. DocMotez allows you to schedule appointments at brick-and-mortar hospital clinics or conduct secure HD video appointments from anywhere. In-clinic visits benefit from our smart triage queue, which notifies you exactly when to enter the doctor room.',
   },
   {
     q: 'How do digital e-prescriptions work with my local pharmacy?',
     a: 'Following your consultation, your doctor digitally signs an authentic e-prescription. You can forward it directly to partner pharmacies for home delivery or present the QR code/tamper-proof digital seal at any licensed dispensing pharmacy.',
   },
   {
-    q: 'How can a hospital or clinic onboard onto the DocMötez enterprise platform?',
+    q: 'How can a hospital or clinic onboard onto the DocMotez enterprise platform?',
     a: 'Hospitals and clinic groups can submit an enterprise inquiry using the form on this page. Our healthcare integrations team assists with EHR data migration, staff role setup, doctor roster scheduling, and billing system connections.',
   },
 ]
@@ -88,7 +88,7 @@ export default function ContactPage() {
             </div>
             <h1 className="page-banner-title heading-playfair contact-banner-title">
               Connect With the <br />
-              <span className="contact-banner-highlight">DOC MOTEZ Team.</span>
+              <span className="contact-banner-highlight">DocMotez Team.</span>
             </h1>
             <p className="page-banner-subtitle contact-banner-sub">
               Have questions regarding patient appointments, clinician onboarding, or institutional
@@ -186,7 +186,7 @@ export default function ContactPage() {
 
               {/* Official Social Media Channels */}
               <div className="contact-socials-box">
-                <h4 className="socials-title">Follow DOC MOTEZ Official Media</h4>
+                <h4 className="socials-title">Follow DocMotez Official Media</h4>
                 <div className="social-links-row">
                   <a
                     href="https://www.instagram.com/docmotez?cnvx=MWV3YTltdXhrazdwYw=="

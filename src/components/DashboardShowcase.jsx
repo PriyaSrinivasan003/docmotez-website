@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   User,
@@ -32,7 +32,7 @@ export default function DashboardShowcase() {
             <span className="highlight-text-royal">For Every Healthcare Stakeholder.</span>
           </h2>
           <p className="section-desc-center">
-            DOC MOTEZ delivers specialized dashboard interfaces tailored for patients, practicing
+            DocMotez delivers specialized dashboard interfaces tailored for patients, practicing
             specialists, and hospital administrators.
           </p>
 

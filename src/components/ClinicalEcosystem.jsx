@@ -1,4 +1,5 @@
-﻿import { motion } from 'framer-motion'
+﻿'use client'
+import { motion } from 'framer-motion'
 import { UserCheck, Stethoscope, Building2, Check, ArrowRight } from 'lucide-react'
 
 const pillars = [

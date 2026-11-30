@@ -1,7 +1,9 @@
-﻿import { useState, useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+﻿'use client'
+import { useState, useEffect } from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
-import docmotezLogo from '../assets/logo.png'
+const docmotezLogo = '/logo.png'
 import {
   Menu,
   X,
@@ -27,8 +29,8 @@ const navMenuItems = [
 export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
-  const location = useLocation()
-  const isHome = location.pathname === '/'
+  const pathname = usePathname()
+  const isHome = pathname === '/'
 
   useEffect(() => {
     const handleScroll = () => {
@@ -38,13 +40,13 @@ export default function Header() {
     setScrolled(window.scrollY > 60)
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [location.pathname])
+  }, [pathname])
 
   // Close mobile drawer on route change
   useEffect(() => {
     setMobileOpen(false)
     window.scrollTo(0, 0)
-  }, [location.pathname])
+  }, [pathname])
 
   return (
     <header className={`global-header-wrapper${isHome && !scrolled ? ' header-transparent' : ''}`}>
@@ -91,7 +93,7 @@ export default function Header() {
       <div className={`main-navbar ${scrolled ? 'main-navbar-scrolled' : ''}`}>
         <div className="container main-navbar-container">
           {/* Authentic DocMotez Logo */}
-          <Link to="/" className="brand-logo-container" aria-label="DocMotez Home">
+          <Link href="/" className="brand-logo-container" aria-label="DocMotez Home">
             <img
               src={docmotezLogo}
               alt="DOC MÖTEZ - Your Trusted Clinical Partner"
@@ -106,11 +108,11 @@ export default function Header() {
           {/* Exact Navigation Menu from reference */}
           <nav className="site-navigation-menu" aria-label="Primary Navigation">
             {navMenuItems.map((item) => {
-              const isActive = location.pathname === item.path
+              const isActive = pathname === item.path
               return (
                 <Link
                   key={item.label}
-                  to={item.path}
+                  href={item.path}
                   className={`nav-link-item ${isActive ? 'nav-link-active' : ''}`}
                 >
                   <span className="nav-link-label">{item.label}</span>
@@ -129,7 +131,7 @@ export default function Header() {
           {/* Action Button: Get App / Consultation */}
           <div className="nav-actions-wrapper">
             <Link
-              to="/contact"
+              href="/contact"
               className="btn-gold-shine btn-primary-blue nav-consult-btn"
             >
               <span>Book Appointment</span>
@@ -157,11 +159,11 @@ export default function Header() {
           >
             <div className="container mobile-drawer-inner">
               {navMenuItems.map((item) => {
-                const isActive = location.pathname === item.path
+                const isActive = pathname === item.path
                 return (
                   <Link
                     key={item.label}
-                    to={item.path}
+                    href={item.path}
                     className={`mobile-nav-row ${isActive ? 'mobile-nav-row-active' : ''}`}
                   >
                     <span>{item.label}</span>

@@ -1,4 +1,5 @@
-﻿import { Link } from 'react-router-dom'
+﻿'use client'
+import Link from 'next/link'
 import { FaInstagram, FaYoutube, FaFacebook, FaLinkedin, FaGooglePlay, FaApple } from 'react-icons/fa'
 import { ShieldCheck, Mail, PhoneCall, MapPin } from 'lucide-react'
 
@@ -12,7 +13,7 @@ export default function Footer() {
         <div className="footer-main-grid">
           {/* Column 1: Brand Info */}
           <div className="footer-brand-col">
-            <Link to="/" className="footer-logo-link" aria-label="DocMotez Home">
+            <Link href="/" className="footer-logo-link" aria-label="DocMotez Home">
               <div className="footer-logo-badge">
                 <img
                   src="/logo.png"
@@ -46,12 +47,12 @@ export default function Footer() {
           <div className="footer-links-col">
             <h4 className="footer-col-title">Quick Navigation</h4>
             <ul className="footer-nav-list">
-              <li><Link to="/">HOME</Link></li>
-              <li><Link to="/about">ABOUT US</Link></li>
-              <li><Link to="/services">SERVICES (12 Modules)</Link></li>
-              <li><Link to="/why-choose-us">WHY CHOOSE US</Link></li>
-              <li><Link to="/blog">BLOG & RESEARCH</Link></li>
-              <li><Link to="/contact">CONTACT US</Link></li>
+              <li><Link href="/">HOME</Link></li>
+              <li><Link href="/about">ABOUT US</Link></li>
+              <li><Link href="/services">SERVICES (12 Modules)</Link></li>
+              <li><Link href="/why-choose-us">WHY CHOOSE US</Link></li>
+              <li><Link href="/blog">BLOG & RESEARCH</Link></li>
+              <li><Link href="/contact">CONTACT US</Link></li>
             </ul>
           </div>
 
@@ -141,11 +142,11 @@ export default function Footer() {
             &copy; {currentYear} DocMotez. All Rights Reserved.
           </div>
           <div className="footer-legal-links">
-            <Link to="/privacy-policy">Privacy Policy</Link>
+            <Link href="/privacy-policy">Privacy Policy</Link>
             <span className="dot-sep">•</span>
-            <Link to="/terms">Terms &amp; Conditions</Link>
+            <Link href="/terms">Terms &amp; Conditions</Link>
             <span className="dot-sep">•</span>
-            <Link to="/contact">Contact Us</Link>
+            <Link href="/contact">Contact Us</Link>
           </div>
         </div>
       </div>

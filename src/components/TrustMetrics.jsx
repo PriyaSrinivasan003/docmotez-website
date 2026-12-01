@@ -1,4 +1,5 @@
-﻿import { useInView } from 'react-intersection-observer'
+﻿'use client'
+import { useInView } from 'react-intersection-observer'
 
 const metrics = [
   {

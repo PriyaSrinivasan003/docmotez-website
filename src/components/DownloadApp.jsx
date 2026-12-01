@@ -1,4 +1,5 @@
-﻿import { motion } from 'framer-motion'
+﻿'use client'
+import { motion } from 'framer-motion'
 import { FaGooglePlay } from 'react-icons/fa'
 
 const DownloadApp = () => {

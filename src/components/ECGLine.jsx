@@ -1,4 +1,5 @@
-﻿import { useEffect, useRef } from 'react'
+﻿'use client'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 
 export default function ECGLine({ height = 48, className = '' }) {

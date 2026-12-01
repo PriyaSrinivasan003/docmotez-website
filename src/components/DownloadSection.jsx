@@ -1,4 +1,5 @@
-﻿import { FaGooglePlay, FaApple } from 'react-icons/fa'
+﻿'use client'
+import { FaGooglePlay, FaApple } from 'react-icons/fa'
 import { Check } from 'lucide-react'
 
 export default function DownloadSection() {

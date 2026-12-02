@@ -102,15 +102,6 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* 2. Emergency Notice Disclaimer */}
-      <div className="container">
-        <div className="emergency-warning-banner">
-          <ShieldAlert size={24} className="text-gold flex-shrink-0" />
-          <div className="warning-text">
-            <strong>Urgent Medical Notice:</strong> If you or someone you are caring for is experiencing acute chest pain, shortness of breath, severe trauma, or signs of a stroke, do not wait for an online form reply. Please contact your regional emergency medical services (911 / EMS) immediately.
-          </div>
-        </div>
-      </div>
 
       {/* 3. Contact Grid: Left Contact Info, Right Interactive Form */}
       <section className="contact-main-section">
@@ -139,8 +130,7 @@ export default function ContactPage() {
                   <div>
                     <span className="channel-label">Clinical Patient Hotline</span>
                     <strong className="channel-val">
-                      <a href="tel:+919962515246" style={{ color: 'inherit', textDecoration: 'none' }}>+91 9962515246</a>,{' '}
-                      <a href="tel:+919884715245" style={{ color: 'inherit', textDecoration: 'none' }}>9884715245</a>
+                      <a href="tel:+919884715245" style={{ color: 'inherit', textDecoration: 'none' }}>+91 9884715245</a>
                     </strong>
                     <span className="channel-sub">Available Mon - Sat, 8:00 AM - 9:00 PM IST</span>
                   </div>

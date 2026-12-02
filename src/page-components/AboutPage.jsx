@@ -1,4 +1,5 @@
 ﻿'use client'
+import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import {
@@ -55,6 +56,26 @@ const leadershipTeam = [
 ]
 
 export default function AboutPage() {
+  const mvgGridRef = useRef(null)
+
+  useEffect(() => {
+    const grid = mvgGridRef.current
+    if (!grid) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          grid.querySelectorAll('.mvg-card').forEach((card) => {
+            card.classList.add('mvg-card-animate')
+          })
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.2 }
+    )
+    observer.observe(grid)
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <div className="page-wrapper about-page-wrapper">
       {/* 1. About Hero Banner — Full Width */}
@@ -182,56 +203,61 @@ export default function AboutPage() {
 
       {/* 3. Mission, Vision & Goal Cards */}
       <section className="about-mission-section">
-        <div className="container">
-          <div className="section-head-center" style={{ marginBottom: '44px' }}>
-            <div className="subhead-pill">
-              <span className="gold-dot"></span>
-              <span>OUR FOUNDATION</span>
-            </div>
-            <h2 className="section-title-large heading-playfair">
-              Mission, Vision &amp; Goal
-            </h2>
-          </div>
-
-          <div className="mvg-cards-grid">
-            {/* Mission */}
-            <div className="mvg-card">
-              <div className="mvg-icon">
-                <Target size={36} />
-              </div>
-              <h3 className="mvg-title">Mission</h3>
-              <p className="mvg-text">
-                DocMotez is committed to developing innovative tools and platforms that bridge
-                communication gaps between healthcare providers, pharmacists, and patients,
-                fostering collaboration and improving the overall quality of healthcare delivery.
-              </p>
+        <div className="mvg-bg-wrapper">
+          <div className="container">
+            <div className="section-head-center" style={{ marginBottom: '72px' }}>
+              <h2 className="section-title-large heading-playfair" style={{ color: '#172C3B' }}>
+                Mission, Vision &amp; Goal
+              </h2>
             </div>
 
-            {/* Vision */}
-            <div className="mvg-card">
-              <div className="mvg-icon">
-                <HeartHandshake size={36} />
+            <div className="mvg-cards-grid" ref={mvgGridRef}>
+              {/* Mission */}
+              <div className="mvg-card">
+                <div className="mvg-badge mvg-badge-blue">
+                  <Target size={32} color="#fff" strokeWidth={2} />
+                </div>
+                <h3 className="mvg-title">Mission</h3>
+                <p className="mvg-text">
+                  DocMotez is committed to developing innovative tools and platforms that bridge
+                  communication gaps between healthcare providers, pharmacists, and patients,
+                  fostering collaboration and improving the overall quality of healthcare delivery.
+                </p>
               </div>
-              <h3 className="mvg-title">Vision</h3>
-              <p className="mvg-text">
-                To revolutionize healthcare communication, creating a seamlessly connected
-                ecosystem that enhances patient care and outcomes.
-              </p>
-            </div>
 
-            {/* Goal */}
-            <div className="mvg-card">
-              <div className="mvg-icon">
-                <Flag size={36} />
+              {/* Vision */}
+              <div className="mvg-card mvg-card-center">
+                <div className="mvg-badge mvg-badge-purple">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                    <line x1="12" y1="2" x2="12" y2="1"/>
+                    <line x1="12" y1="23" x2="12" y2="22"/>
+                    <line x1="4.22" y1="4.22" x2="4.93" y2="4.93"/>
+                    <line x1="19.07" y1="19.07" x2="19.78" y2="19.78"/>
+                  </svg>
+                </div>
+                <h3 className="mvg-title">Vision</h3>
+                <p className="mvg-text">
+                  To revolutionize healthcare communication, creating a seamlessly connected
+                  ecosystem that enhances patient care and outcomes across every touchpoint
+                  of the clinical journey.
+                </p>
               </div>
-              <h3 className="mvg-title">Goal</h3>
-              <p className="mvg-text">
-                DocMotez aims to implement integrated communication platforms that connect
-                healthcare providers, Patient-Centric Care, pharmacists, and patients
-                seamlessly. Our goals include enhancing information sharing to improve patient
-                safety, streamlining prescription management, and empowering patients with easy
-                access to their healthcare information.
-              </p>
+
+              {/* Goal */}
+              <div className="mvg-card">
+                <div className="mvg-badge mvg-badge-orange">
+                  <TrendingUp size={32} color="#fff" strokeWidth={2} />
+                </div>
+                <h3 className="mvg-title">Goal</h3>
+                <p className="mvg-text">
+                  DocMotez aims to implement integrated communication platforms that connect
+                  healthcare providers, pharmacists, and patients seamlessly — enhancing
+                  information sharing, streamlining prescriptions, and empowering patients
+                  with easy access to their healthcare information.
+                </p>
+              </div>
             </div>
           </div>
         </div>

@@ -109,8 +109,6 @@ export default function Footer() {
             <div className="footer-contact-item">
               <PhoneCall size={16} className="text-gold flex-shrink-0" />
               <div className="contact-item-phones">
-                <a href="tel:+919962515246">+91 9962515246</a>
-                <span className="phone-sep">/</span>
                 <a href="tel:+919884715245">+91 9884715245</a>
               </div>
             </div>

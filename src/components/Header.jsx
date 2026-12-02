@@ -29,7 +29,10 @@ const navMenuItems = [
 export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
-  const pathname = usePathname()
+  const rawPathname = usePathname()
+  // trailingSlash:true in next.config → pathname arrives as "/why-choose-us/"
+  // Normalise to no trailing slash so exact matching works for every route
+  const pathname = rawPathname === '/' ? '/' : rawPathname.replace(/\/$/, '')
   const isHome = pathname === '/'
 
   useEffect(() => {
@@ -54,11 +57,6 @@ export default function Header() {
       <div className="top-navy-bar">
         <div className="container top-navy-inner">
           <div className="top-bar-left">
-            <a href="tel:+919962515246" className="top-contact-item">
-              <PhoneCall size={13} className="text-gold" />
-              <span>(+91) 9962515246, 9884715245</span>
-            </a>
-            <span className="top-divider">|</span>
             <a href="mailto:info@docmotez.com" className="top-contact-item">
               <Mail size={13} className="text-gold" />
               <span>info@docmotez.com</span>

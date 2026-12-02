@@ -75,6 +75,15 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  /* Prevent flash of unstyled content */
+  visibility: visible;
+}
+
+/* Ensure layout is stable before fonts load */
+html, body {
+  min-height: 100%;
+  width: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -87,14 +96,127 @@ body {
   overflow-x: hidden;
 }
 
+/* Force Inter on ALL text elements for consistency */
+h1, h2, h3, h4, h5, h6,
+p, span, a, li, td, th, label,
+button, input, select, textarea, optgroup {
+  font-family: var(--font-body);
+}
+
 h1, h2, h3, h4 {
   color: var(--deep-navy);
   line-height: 1.25;
 }
 
-.heading-playfair {
+/* Playfair only on explicitly marked headings */
+.heading-playfair,
+.heading-playfair * {
   font-family: var(--font-heading);
   letter-spacing: -0.02em;
+}
+
+/* ═══════════════════════════════════════════════════════
+   BETTER-UI POLISH LAYER
+   Applies: shadow tokens, image outlines, hover guards,
+   scroll containment, icon stroke matching, concentric radius
+   ═══════════════════════════════════════════════════════ */
+
+/* 1. Shadow tokens — 3-layer ring + lift + ambient */
+:root {
+  --shadow-border:
+    0px 0px 0px 1px oklch(0 0 0 / 0.06),
+    0px 1px 2px -1px oklch(0 0 0 / 0.06),
+    0px 2px 4px 0px oklch(0 0 0 / 0.04);
+  --shadow-border-hover:
+    0px 0px 0px 1px oklch(0 0 0 / 0.08),
+    0px 1px 2px -1px oklch(0 0 0 / 0.08),
+    0px 2px 4px 0px oklch(0 0 0 / 0.06);
+  --image-outline: oklch(0 0 0 / 0.1);
+}
+
+/* 2. Image outlines — inset 1px, pure black/white tint only */
+img:not([data-no-outline]) {
+  outline: 1px solid var(--image-outline);
+  outline-offset: -1px;
+}
+/* Skip logos, icons and SVG-backed images */
+img[src*="logo"],
+img[src*="icon"],
+img[src*=".svg"],
+img[src*="hero-slide"],
+img[src*="og-image"],
+.site-logo-image,
+.footer-logo-badge img {
+  outline: none;
+}
+
+/* 3. Hover effects only on hover-capable pointers */
+@media (hover: none) {
+  .pillar-item-card:hover,
+  .home-service-card:hover,
+  .wwa-card:hover,
+  .mvg-card:hover,
+  .testi-card:hover,
+  .compliance-card:hover,
+  .btn-primary-blue:hover,
+  .btn-gold-accent:hover,
+  .btn-outline-navy:hover,
+  .hero-btn-book:hover,
+  .hero-btn-explore:hover,
+  .top-contact-item:hover,
+  .nav-link-item:hover {
+    transform: none;
+    box-shadow: var(--shadow-border);
+  }
+}
+
+/* 4. Scroll containment on overlays and drawers */
+.mobile-nav-drawer {
+  overscroll-behavior: contain;
+  overflow-y: auto;
+}
+
+/* 5. Tap highlight suppression on interactive elements that draw their own pressed state */
+.btn-primary-blue,
+.btn-gold-accent,
+.btn-gold-shine,
+.hero-btn-book,
+.hero-btn-explore,
+.nav-link-item,
+.hero-dot,
+.hero-arrow,
+.mobile-nav-row {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 6. Icon stroke tracks text weight */
+/* Body-weight icons (beside normal text) → 1.5px equivalent via lucide props in JSX */
+/* Nav/heading icons beside font-weight:600 → 2px; beside 700 → 2.5px */
+/* Applied via CSS to SVG elements where stroke-width is not set via props */
+.top-contact-item svg,
+.hero-feat-item svg,
+.footer-nav-list svg {
+  stroke-width: 1.5px;
+}
+.hero-btn-book svg,
+.hero-btn-explore svg,
+.btn-primary-blue svg,
+.btn-gold-accent svg {
+  stroke-width: 2px;
+}
+.nav-link-item svg,
+.pillar-num-badge,
+.mvg-badge svg {
+  stroke-width: 2.5px;
+}
+
+/* 7. Forced-colors: keep transparent border so layout holds */
+.pillar-item-card,
+.home-service-card,
+.wwa-card,
+.testi-card,
+.compliance-card {
+  border: 1px solid transparent;
 }
 
 /* Custom Scrollbar */
@@ -173,40 +295,47 @@ h1, h2, h3, h4 {
   color: var(--pure-white);
   border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow: var(--shadow-blue);
-  padding: 13px 28px;
+  /* optical: 2px less on trailing icon side */
+  padding: 13px 26px 13px 28px;
 }
 
-.btn-primary-blue:hover {
-  background-color: var(--royal-blue-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px -2px rgba(39, 124, 185, 0.4);
+@media (hover: hover) {
+  .btn-primary-blue:hover {
+    background-color: var(--royal-blue-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -2px rgba(39, 124, 185, 0.4);
+  }
 }
 
 .btn-gold-accent {
   background-color: var(--medical-gold);
   color: var(--deep-navy);
   font-weight: 700;
-  padding: 13px 28px;
+  padding: 13px 26px 13px 28px;
   border: none;
   box-shadow: var(--shadow-gold);
 }
 
-.btn-gold-accent:hover {
-  background-color: var(--medical-gold-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px -2px rgba(235, 167, 30, 0.45);
+@media (hover: hover) {
+  .btn-gold-accent:hover {
+    background-color: var(--medical-gold-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -2px rgba(235, 167, 30, 0.45);
+  }
 }
 
 .btn-outline-navy {
   background-color: transparent;
   color: var(--deep-navy);
   border: 1.5px solid var(--deep-navy);
-  padding: 12px 26px;
+  padding: 12px 24px 12px 26px;
 }
 
-.btn-outline-navy:hover {
-  background-color: var(--ice-blue);
-  border-color: var(--royal-blue);
-  color: var(--royal-blue);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .btn-outline-navy:hover {
+    background-color: var(--ice-blue);
+    border-color: var(--royal-blue);
+    color: var(--royal-blue);
+    transform: translateY(-2px);
+  }
 }

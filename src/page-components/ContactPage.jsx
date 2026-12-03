@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import {
@@ -52,13 +52,45 @@ export default function ContactPage() {
   })
 
   const [submitted, setSubmitted] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
   const [expandedFaq, setExpandedFaq] = useState(null)
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setSubmitted(true)
-    setTimeout(() => {
-      setSubmitted(false)
+    setSubmitting(true)
+    setErrorMessage('')
+
+    try {
+      const isDev = process.env.NODE_ENV === 'development'
+      const endpoint = isDev ? '/api/contact' : '/contact.php'
+
+      let fetchOptions
+      if (isDev) {
+        fetchOptions = {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formData),
+        }
+      } else {
+        const payload = new FormData()
+        Object.entries(formData).forEach(([key, value]) => {
+          payload.append(key, value)
+        })
+        fetchOptions = {
+          method: 'POST',
+          body: payload,
+        }
+      }
+
+      const response = await fetch(endpoint, fetchOptions)
+
+      const data = await response.json().catch(() => ({}))
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to send your inquiry. Please try again.')
+      }
+
+      setSubmitted(true)
       setFormData({
         name: '',
         email: '',
@@ -67,7 +99,14 @@ export default function ContactPage() {
         preferredMode: 'In-Clinic Appointment',
         message: '',
       })
-    }, 4500)
+      setTimeout(() => {
+        setSubmitted(false)
+      }, 4500)
+    } catch (error) {
+      setErrorMessage(error instanceof Error ? error.message : 'Failed to send your inquiry.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   const toggleFaq = (idx) => {
@@ -254,7 +293,9 @@ export default function ContactPage() {
                         required
                         placeholder="e.g. John Doe"
                         value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        onChange={(e) =>
+                          setFormData({ ...formData, name: e.target.value.replace(/[0-9]/g, '') })
+                        }
                       />
                     </div>
 
@@ -277,7 +318,14 @@ export default function ContactPage() {
                         type="tel"
                         placeholder="+1 (555) 000-0000"
                         value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        inputMode="numeric"
+                        maxLength={10}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            phone: e.target.value.replace(/\D/g, '').slice(0, 10),
+                          })
+                        }
                       />
                     </div>
 
@@ -324,8 +372,18 @@ export default function ContactPage() {
                     />
                   </div>
 
-                  <button type="submit" className="btn-gold-shine btn-primary-blue form-submit-btn">
-                    <span>Submit Clinical Inquiry</span>
+                  {errorMessage && (
+                    <div className="text-red-600 text-sm mb-3" role="alert">
+                      {errorMessage}
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="btn-gold-shine btn-primary-blue form-submit-btn"
+                  >
+                    <span>{submitting ? 'Sending...' : 'Submit Clinical Inquiry'}</span>
                     <Send size={16} />
                   </button>
 

@@ -52,22 +52,39 @@ export default function ContactPage() {
   })
 
   const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [sendError, setSendError] = useState('')
   const [expandedFaq, setExpandedFaq] = useState(null)
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setSubmitted(true)
-    setTimeout(() => {
-      setSubmitted(false)
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        department: 'General Patient Inquiries',
-        preferredMode: 'In-Clinic Appointment',
-        message: '',
+    setSending(true)
+    setSendError('')
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
       })
-    }, 4500)
+      const data = await res.json()
+      if (!res.ok || !data.success) throw new Error(data.error || 'Unknown error')
+      setSubmitted(true)
+      setTimeout(() => {
+        setSubmitted(false)
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          department: 'General Patient Inquiries',
+          preferredMode: 'In-Clinic Appointment',
+          message: '',
+        })
+      }, 4500)
+    } catch (err) {
+      setSendError('Failed to send your message. Please try again or email us directly.')
+    } finally {
+      setSending(false)
+    }
   }
 
   const toggleFaq = (idx) => {
@@ -231,6 +248,12 @@ export default function ContactPage() {
                   Fill in your details and a medical coordinator will respond within 2 business hours.
                 </p>
 
+                {sendError && (
+                  <div style={{ color: '#c0392b', background: '#fdecea', padding: '12px 16px', borderRadius: '8px', marginBottom: '16px', fontSize: '14px' }}>
+                    {sendError}
+                  </div>
+                )}
+
                 {submitted && (
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
@@ -324,8 +347,8 @@ export default function ContactPage() {
                     />
                   </div>
 
-                  <button type="submit" className="btn-gold-shine btn-primary-blue form-submit-btn">
-                    <span>Submit Clinical Inquiry</span>
+                  <button type="submit" className="btn-gold-shine btn-primary-blue form-submit-btn" disabled={sending}>
+                    <span>{sending ? 'Sending…' : 'Submit Clinical Inquiry'}</span>
                     <Send size={16} />
                   </button>
 

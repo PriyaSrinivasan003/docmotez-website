@@ -6685,6 +6685,12 @@
 .testi-quote-icon {
   opacity: 0.75;
   flex-shrink: 0;
+  color: var(--royal-blue);
+}
+
+/* On the highlighted center card, quote icon should be white */
+.testi-card-center .testi-quote-icon {
+  color: rgba(255, 255, 255, 0.70) !important;
 }
 
 .testi-stars {

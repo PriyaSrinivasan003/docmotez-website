@@ -29,7 +29,7 @@ export default function PrivacyPolicyPage() {
           </h1>
           <p className="legal-hero-sub">DocMotez · Last updated: January 2025</p>
         </div>
-        <ECGLine height={38} />
+        <div style={{ position: 'relative', zIndex: 2 }}><ECGLine height={38} /></div>
       </section>
 
       {/* Content */}

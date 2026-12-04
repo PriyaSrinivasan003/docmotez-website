@@ -78,20 +78,19 @@ export default function ContactPage() {
     <div className="page-wrapper contact-page-wrapper">
       {/* 1. Header Banner */}
       <section className="page-banner-section contact-banner-section">
-        {/* Background image with overlay */}
         <div className="contact-banner-bg" />
 
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="page-banner-content">
-            <div className="subhead-pill contact-banner-pill">
+            <div className="subhead-pill page-banner-pill-white">
               <span className="gold-dot"></span>
               <span>CLINICAL INQUIRIES & SUPPORT</span>
             </div>
-            <h1 className="page-banner-title heading-playfair contact-banner-title">
+            <h1 className="page-banner-title heading-playfair page-banner-title-white">
               Connect With the <br />
-              <span className="contact-banner-highlight">DocMotez Team.</span>
+              <span className="highlight-text-gold">DocMotez Team.</span>
             </h1>
-            <p className="page-banner-subtitle contact-banner-sub">
+            <p className="page-banner-subtitle page-banner-subtitle-white">
               Have questions regarding patient appointments, clinician onboarding, or institutional
               hospital integration? Our clinical coordination team is ready to assist.
             </p>

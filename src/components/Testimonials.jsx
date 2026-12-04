@@ -96,7 +96,7 @@ export default function Testimonials() {
           transition={{ duration: 0.6 }}
         >
           <h2 className="testimonials-title heading-playfair">
-            What Our <span className="text-gold">Clients Say</span>
+            What Our Clients Say
           </h2>
           <p className="testimonials-desc">
             We highly value the thoughts and experiences of our clients. Your feedback is instrumental

@@ -8489,3 +8489,128 @@ p {
     height: 180px !important;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   COMPREHENSIVE RESPONSIVE — MAC / WINDOWS / TABLET / MOBILE
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── LARGE SCREENS 1400px+ ── */
+@media (min-width: 1400px) {
+  .container { max-width: 1320px; }
+  .hero-content-overlay { max-width: 52%; }
+  .section-title-large { font-size: clamp(2rem, 2.6vw, 2.8rem); }
+}
+
+/* ── WIDE DESKTOP 1200px ── */
+@media (max-width: 1200px) {
+  .hero-content-overlay { max-width: 60%; }
+  .hero-s1-title { font-size: clamp(1.7rem, 2.8vw, 2.6rem) !important; }
+  .about-offers-grid { grid-template-columns: repeat(3, 1fr); }
+  .contact-two-column-grid { gap: 40px; }
+  .security-grid { gap: 40px; }
+}
+
+/* ── TABLET 1024px ── */
+@media (max-width: 1024px) {
+  .hero-content-overlay { max-width: 65%; }
+  .hero-slides-track { height: 80vh; }
+  .services-grid-12 { grid-template-columns: 1fr 1fr !important; }
+  .testi-cards-row { gap: 16px; }
+  .footer-main-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 32px; }
+  .about-cta-bar { padding: 32px 36px; }
+  .metrics-grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .about-offers-grid { grid-template-columns: repeat(2, 1fr); }
+  .wcu-cards-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+
+/* ── MOBILE 768px — supplement existing block ── */
+@media (max-width: 768px) {
+  /* Hero */
+  .hero-slides-track { height: auto !important; min-height: 520px; }
+  .hero-content-overlay { max-width: 100% !important; padding: 0 20px; }
+  .hero-content-inner { max-width: 100%; }
+  .hero-s1-title { font-size: 1.9rem !important; white-space: normal !important; }
+
+  /* Sections — reduce padding */
+  .about-who-section,
+  .about-mission-section,
+  .about-offers-section,
+  .about-values-section,
+  .wcu-cards-section,
+  .comparison-table-section,
+  .security-guarantee-section,
+  .blog-catalog-section,
+  .contact-main-section,
+  .contact-faq-section,
+  .who-we-are-section,
+  .home-pillars-section,
+  .home-services-section,
+  .compliance-section,
+  .testimonials-section { padding: 60px 0 !important; }
+
+  /* Testimonials — 1 card on mobile */
+  .testimonials-cards-row { flex-direction: column !important; align-items: center !important; }
+  .testi-card { max-width: 440px; width: 100%; }
+  .testi-card-center { transform: none !important; }
+
+  /* Services listing */
+  .services-grid-12 { grid-template-columns: 1fr !important; }
+  .service-detail-card { flex-direction: column !important; }
+  .srv-detail-image-col { max-width: 100% !important; }
+
+  /* Security section */
+  .security-box-navy { padding: 36px 24px !important; }
+  .s-box-btns { flex-direction: column; gap: 10px; }
+  .s-box-btns a,
+  .s-box-btns button { width: 100% !important; justify-content: center; }
+
+  /* About stat cards */
+  .about-who-stats-row { flex-direction: column !important; align-items: stretch; }
+  .about-who-stats-row .about-stat-card { max-width: 100%; }
+
+  /* CTA bar */
+  .cta-buttons { flex-direction: column; width: 100%; }
+  .cta-buttons a,
+  .cta-buttons button { width: 100%; justify-content: center; }
+
+  /* Forms */
+  .form-submit-btn { width: 100%; justify-content: center; }
+  .radio-pills-group { flex-wrap: wrap !important; }
+
+  /* Contact socials */
+  .social-links-row { flex-direction: column; }
+  .contact-social-btn { width: 100%; justify-content: center; }
+
+  /* Lead paragraph full width */
+  .about-who-text-centered .lead-paragraph { max-width: 100% !important; }
+
+  /* Footer */
+  .footer-main-grid { grid-template-columns: 1fr !important; }
+  .footer-bottom-bar { flex-direction: column; gap: 10px; text-align: center; }
+}
+
+/* ── SMALL MOBILE 480px — supplement existing block ── */
+@media (max-width: 480px) {
+  /* Hero */
+  .hero-slides-track { min-height: 460px; }
+  .hero-s1-title { font-size: 1.6rem !important; }
+  .hero-btn-book,
+  .hero-btn-explore { width: 100%; justify-content: center; }
+  .hero-s1 .hero-cta-buttons,
+  .hero-cta-wrap { flex-direction: column; gap: 10px; }
+
+  /* Banner */
+  .services-banner-actions { flex-direction: column; gap: 10px; align-items: center; }
+  .services-banner-actions a { width: 100%; justify-content: center; }
+
+  /* Cards */
+  .pillar-item-card { padding: 20px 16px; }
+  .home-service-card { padding: 20px 16px; }
+
+  /* Section heads */
+  .section-head-center { margin-bottom: 32px; }
+
+  /* Legal */
+  .legal-layout { flex-direction: column; }
+  .legal-sidebar { display: none; }
+}

@@ -124,7 +124,7 @@ export default function Testimonials() {
                 exit={{ opacity: 0, y: -16, scale: 0.96 }}
                 transition={{ duration: 0.45, delay: i * 0.08 }}
               >
-                <Quote size={28} className="testi-quote-icon" style={{ color: t.color }} />
+                <Quote size={28} className="testi-quote-icon" />
                 <div className="testi-stars">
                   {Array.from({ length: t.rating }).map((_, s) => (
                     <Star key={s} size={15} fill="#EBA71E" color="#EBA71E" />
@@ -134,7 +134,7 @@ export default function Testimonials() {
                 <div className="testi-author">
                   <div
                     className="testi-avatar"
-                    style={{ background: t.color }}
+                    style={{ background: i === 1 ? 'rgba(255,255,255,0.2)' : t.color }}
                   >
                     {t.avatar}
                   </div>

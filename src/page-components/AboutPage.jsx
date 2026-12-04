@@ -79,123 +79,74 @@ export default function AboutPage() {
   return (
     <div className="page-wrapper about-page-wrapper">
       {/* 1. About Hero Banner — Full Width */}
-      <section className="about-hero-banner-section">
-        <div className="about-hero-banner-wrap">
-          {/* Background image — right half doctors photo */}
-          <img
-            src="/about-hero-banner.png"
-            alt="DocMotez Medical Team"
-            className="about-hero-banner-bg"
-          />
-
-          {/* Left content overlay */}
-          <div className="about-hero-banner-overlay">
-            <div className="about-hero-banner-inner">
-              {/* Pill tag */}
-              <div className="about-hero-pill">
-                <span className="about-hero-pill-dot"></span>
-                <span>About DocMotez</span>
-              </div>
-
-              {/* Main heading */}
-              <h1 className="about-hero-heading heading-playfair">
-                <span className="about-hero-heading-blue">About </span>
-                <span className="about-hero-heading-gold">Us</span>
-              </h1>
-
-              {/* Sub heading */}
-              <p className="about-hero-subheading heading-playfair">
-                Your Trusted <span className="about-hero-subheading-gold">Clinical Partner</span>
-              </p>
-
-              {/* Description */}
-              <p className="about-hero-desc">
-                Bridging the gap between doctors and patients<br />
-                with innovation, care and trust.
-              </p>
-
-              {/* ECG heartbeat line */}
-              <div className="about-hero-ecg-row">
-                <svg width="180" height="40" viewBox="0 0 180 40" fill="none" className="about-hero-ecg-svg">
-                  <path
-                    d="M0 22 L30 22 L36 22 L42 8 L50 34 L58 6 L66 36 L72 22 L84 22"
-                    stroke="#EBA71E"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    fill="none"
-                  />
-                  {/* Heart icon center */}
-                  <circle cx="104" cy="20" r="14" fill="none" stroke="#EBA71E" strokeWidth="1.5" />
-                  <path
-                    d="M104 26 C104 26 97 21 97 16.5 C97 14 99 12 101.5 12 C102.9 12 104 13.2 104 13.2 C104 13.2 105.1 12 106.5 12 C109 12 111 14 111 16.5 C111 21 104 26 104 26Z"
-                    fill="#277CB9"
-                  />
-                  <path
-                    d="M124 22 L140 22 L146 22 L152 10 L160 32 L168 4 L174 22 L180 22"
-                    stroke="#EBA71E"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    fill="none"
-                  />
-                </svg>
-              </div>
+      <section className="page-banner-section about-banner-section">
+        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+          <div className="page-banner-content">
+            <div className="subhead-pill page-banner-pill-white">
+              <span className="gold-dot"></span>
+              <span>ABOUT DOCMOTEZ</span>
             </div>
+            <h1 className="page-banner-title heading-playfair page-banner-title-white">
+              About <span className="highlight-text-gold">Us</span>
+            </h1>
+            <p className="page-banner-subtitle page-banner-subtitle-white">
+              Bridging the gap between doctors and patients with innovation, care and trust.
+            </p>
           </div>
+        </div>
+        <div style={{ position: 'relative', zIndex: 2 }}>
+          <ECGLine height={35} className="mt-20" />
         </div>
       </section>
 
       {/* 2. Who We Are + Stats */}
       <section className="about-who-section">
         <div className="container">
-          <div className="about-who-grid">
-            {/* Left — text */}
-            <div className="about-who-text">
-              <div className="subhead-pill">
-                <span className="gold-dot"></span>
-                <span>WHO WE ARE</span>
+          {/* Text — centred */}
+          <div className="about-who-text-centered">
+            <div className="subhead-pill">
+              <span className="gold-dot"></span>
+              <span>WHO WE ARE</span>
+            </div>
+            <h2 className="section-title-large heading-playfair">
+              We Are Best Among Others
+            </h2>
+            <p className="lead-paragraph">
+              DocMotez is at the forefront of healthcare communication, founded in 2024 with a
+              mission to connect healthcare providers, pharmacists, and patients through
+              technology-driven solutions that improve patient outcomes.
+            </p>
+            <div className="about-who-bullets about-who-bullets-centered">
+              <div className="about-who-bullet">
+                <CheckCircle2 size={18} className="text-royal" />
+                <span>A team of skilled, experienced healthcare technology professionals</span>
               </div>
-              <h2 className="section-title-large heading-playfair">
-                We Are Best Among <span className="highlight-text-royal">Others</span>
-              </h2>
-              <p className="lead-paragraph">
-                DocMotez is at the forefront of healthcare communication, founded in 2024 with a
-                mission to connect healthcare providers, pharmacists, and patients through
-                technology-driven solutions that improve patient outcomes.
-              </p>
-              <div className="about-who-bullets">
-                <div className="about-who-bullet">
-                  <CheckCircle2 size={18} className="text-royal" />
-                  <span>A team of skilled, experienced healthcare technology professionals</span>
-                </div>
-                <div className="about-who-bullet">
-                  <CheckCircle2 size={18} className="text-gold" />
-                  <span>Patient satisfaction as the core priority in every feature we build</span>
-                </div>
-                <div className="about-who-bullet">
-                  <CheckCircle2 size={18} className="text-royal" />
-                  <span>Proven positive outcomes backed by real patient testimonials</span>
-                </div>
+              <div className="about-who-bullet">
+                <CheckCircle2 size={18} className="text-gold" />
+                <span>Patient satisfaction as the core priority in every feature we build</span>
+              </div>
+              <div className="about-who-bullet">
+                <CheckCircle2 size={18} className="text-royal" />
+                <span>Proven positive outcomes backed by real patient testimonials</span>
               </div>
             </div>
+          </div>
 
-            {/* Right — stats */}
-            <div className="about-who-stats">
-              {[
-                { number: '50K+', label: 'Registered Patients', icon: Users, color: 'blue' },
-                { number: '20K+', label: 'Active Users', icon: TrendingUp, color: 'gold' },
-                { number: '50+',  label: 'Partner Clinics', icon: Building2, color: 'blue' },
-              ].map((stat) => (
-                <div key={stat.label} className={`about-stat-card about-stat-card-${stat.color}`}>
-                  <div className={`about-stat-icon-box about-stat-icon-${stat.color}`}>
-                    <stat.icon size={26} />
-                  </div>
-                  <div className="about-stat-num">{stat.number}</div>
-                  <div className="about-stat-label">{stat.label}</div>
+          {/* Stats — horizontal row centred below text */}
+          <div className="about-who-stats-row">
+            {[
+              { number: '50K+', label: 'Registered Patients', icon: Users, color: 'blue' },
+              { number: '20K+', label: 'Active Users', icon: TrendingUp, color: 'gold' },
+              { number: '50+',  label: 'Partner Clinics', icon: Building2, color: 'blue' },
+            ].map((stat) => (
+              <div key={stat.label} className={`about-stat-card about-stat-card-${stat.color}`}>
+                <div className={`about-stat-icon-box about-stat-icon-${stat.color}`}>
+                  <stat.icon size={26} />
                 </div>
-              ))}
-            </div>
+                <div className="about-stat-num">{stat.number}</div>
+                <div className="about-stat-label">{stat.label}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -206,7 +157,7 @@ export default function AboutPage() {
         <div className="mvg-bg-wrapper">
           <div className="container">
             <div className="section-head-center" style={{ marginBottom: '72px' }}>
-              <h2 className="section-title-large heading-playfair" style={{ color: '#172C3B' }}>
+              <h2 className="section-title-large heading-playfair">
                 Mission, Vision &amp; Goal
               </h2>
             </div>

@@ -189,7 +189,7 @@
 }
 
 .site-logo-image {
-  height: 46px;
+  height: 62px;
   width: auto;
   object-fit: contain;
   transition: transform 0.25s ease;
@@ -308,9 +308,143 @@
 .page-banner-section {
   padding-top: 180px;
   padding-bottom: 50px;
+  min-height: 350px;
   background: linear-gradient(180deg, var(--ice-blue) 0%, rgba(242, 247, 252, 0.4) 70%, var(--pure-white) 100%);
   position: relative;
   text-align: center;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Full-width background image for banner sections that use one */
+.page-banner-bg-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  opacity: 0.45;
+  z-index: 0;
+}
+
+/* Services banner — reduced height */
+.services-banner-section {
+  padding-top: 140px !important;
+  padding-bottom: 30px !important;
+}
+
+/* Filter bar — sits between banner and body */
+.services-filter-bar-wrapper {
+  background: var(--pure-white);
+  padding: 24px 0;
+  border-bottom: 1px solid var(--slate-200);
+  position: sticky;
+  top: 72px;
+  z-index: 10;
+  box-shadow: 0 2px 12px rgba(23,44,59,0.06);
+}
+
+/* About Us — unique stethoscope banner */
+.about-banner-section {
+  background-image: url('/about-banner-bg.png') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-color: transparent !important;
+}
+
+/* Services — unique hexagon doctor banner */
+.services-banner-section {
+  background-image: url('/services-banner-bg.png') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-color: transparent !important;
+}
+
+/* Contact — shared doctor photo */
+.contact-banner-section {
+  background-image: url('/page-banner-bg.png') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-color: transparent !important;
+}
+
+/* Blog — DNA/medical science image */
+.blog-banner-section {
+  background-image: url('/blog-banner-bg.png') !important;
+  background-size: cover !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+  background-color: transparent !important;
+}
+
+/* Dark overlay so text stays readable — About uses a lighter tint since
+   the stethoscope image is already a soft light blue */
+.about-banner-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(14, 30, 48, 0.72) 0%,
+    rgba(21, 60, 100, 0.60) 50%,
+    rgba(14, 30, 48, 0.72) 100%
+  );
+  z-index: 1;
+}
+
+/* Overlay for Services banner (light blue image — stronger tint needed) */
+.services-banner-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(14, 30, 48, 0.75) 0%,
+    rgba(21, 60, 100, 0.65) 50%,
+    rgba(14, 30, 48, 0.75) 100%
+  );
+  z-index: 1;
+}
+
+/* Dark overlay for the remaining pages with the doctor photo */
+.contact-banner-section::before,
+.blog-banner-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(14, 30, 48, 0.78) 0%,
+    rgba(21, 60, 100, 0.68) 50%,
+    rgba(14, 30, 48, 0.82) 100%
+  );
+  z-index: 1;
+}
+
+/* White text variants — used on banner sections with dark bg images */
+.page-banner-pill-white {
+  background: rgba(255,255,255,0.15) !important;
+  border: 1px solid rgba(255,255,255,0.3) !important;
+  color: var(--pure-white) !important;
+  backdrop-filter: blur(8px);
+}
+.page-banner-pill-white span { color: var(--pure-white) !important; }
+
+.page-banner-title-white {
+  color: #ffffff !important;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+.page-banner-title-white .highlight-text-gold {
+  color: var(--medical-gold) !important;
+}
+
+.page-banner-subtitle-white {
+  color: rgba(255,255,255,0.88) !important;
 }
 
 .page-banner-content {
@@ -331,6 +465,22 @@
   color: var(--slate-600);
   line-height: 1.8;
   margin-bottom: 24px;
+}
+
+/* Services banner CTA buttons row */
+.services-banner-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+@media (max-width: 480px) {
+  .services-banner-actions {
+    flex-direction: column;
+    align-items: center;
+  }
 }
 
 .mt-20 {
@@ -1213,43 +1363,43 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
-  align-items: start;
-  padding-top: 20px;
+  align-items: stretch;
+  padding-top: 60px;
 }
 
 /* Float keyframes — three slightly offset phases so each card moves independently */
 @keyframes mvg-float-1 {
   0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-12px); }
+  50%       { transform: translateY(-14px); }
 }
 @keyframes mvg-float-2 {
-  0%, 100% { transform: translateY(-6px); }
-  50%       { transform: translateY(6px); }
+  0%, 100% { transform: translateY(-7px); }
+  50%       { transform: translateY(7px); }
 }
 @keyframes mvg-float-3 {
-  0%, 100% { transform: translateY(-4px); }
-  50%       { transform: translateY(-16px); }
+  0%, 100% { transform: translateY(-3px); }
+  50%       { transform: translateY(-17px); }
 }
 
-/* Card — glassmorphism */
+/* Card — glassmorphism, all equal size */
 .mvg-card {
   position: relative;
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.60);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.80);
   border-radius: 24px;
-  padding: 64px 28px 36px;
+  padding: 64px 28px 40px;
   display: flex;
   flex-direction: column;
   gap: 14px;
   text-align: center;
+  height: 100%;
   box-shadow:
     0 8px 32px rgba(39, 124, 185, 0.12),
     inset 0 1px 0 rgba(255,255,255,0.8);
   margin-top: 40px;
-  /* float animation — paused until in view, unpaused via .mvg-card-animate */
-  animation: mvg-float-1 4s ease-in-out infinite;
+  animation: mvg-float-1 4.2s ease-in-out infinite;
   animation-play-state: paused;
 }
 
@@ -1258,10 +1408,10 @@
 }
 
 /* Each card gets a different phase */
-.mvg-card:nth-child(2) { animation-name: mvg-float-2; animation-duration: 4.8s; }
-.mvg-card:nth-child(3) { animation-name: mvg-float-3; animation-duration: 5.4s; }
+.mvg-card:nth-child(2) { animation-name: mvg-float-2; animation-duration: 5s; }
+.mvg-card:nth-child(3) { animation-name: mvg-float-3; animation-duration: 5.6s; }
 
-/* Stop float on hover, let the card settle */
+/* Stop float on hover */
 @media (hover: hover) {
   .mvg-card:hover {
     animation-play-state: paused;
@@ -1276,12 +1426,16 @@
   .mvg-card { animation: none; }
 }
 
-/* Center card is slightly taller / more prominent */
+/* Center card — same size, just slightly elevated */
 .mvg-card-center {
-  margin-top: 0;
-  padding-top: 80px;
+  margin-top: 20px;
+  padding-top: 64px;
   animation-name: mvg-float-2;
-  animation-duration: 4.8s;
+  animation-duration: 5s;
+  box-shadow:
+    0 16px 48px rgba(39, 124, 185, 0.20),
+    inset 0 1px 0 rgba(255,255,255,0.9);
+  border-color: rgba(39, 124, 185, 0.25);
 }
 
 /* Icon badge — pops above card */
@@ -1301,9 +1455,9 @@
 }
 
 .mvg-card-center .mvg-badge {
-  width: 90px;
-  height: 90px;
-  top: -46px;
+  width: 76px;
+  height: 76px;
+  top: -38px;
 }
 
 .mvg-badge-blue   { background: linear-gradient(135deg, #2F9BEB, #1a6bbf); }
@@ -1807,7 +1961,7 @@
 }
 
 .comp-table-row.row-even {
-  background-color: var(--slate-50);
+  background-color: #EEF6FC;
 }
 
 .comp-cell-feature {
@@ -1987,23 +2141,34 @@
 
 .btn-outline-white {
   background: transparent;
-  color: var(--pure-white);
-  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  color: var(--medical-gold);
+  border: 2px solid var(--medical-gold);
   padding: 12px 24px;
 }
 
 .btn-outline-white:hover {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: var(--medical-gold);
+  background: var(--medical-gold);
+  color: var(--deep-navy);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -2px rgba(235, 167, 30, 0.45);
 }
 
 /* ================= 8. BLOG PAGE STYLES ================= */
+.blog-filter-bar-wrapper {
+  background: var(--pure-white);
+  padding: 24px 0;
+  border-bottom: 1px solid var(--slate-200);
+  position: sticky;
+  top: 72px;
+  z-index: 10;
+  box-shadow: 0 2px 12px rgba(23,44,59,0.06);
+}
+
 .blog-toolbar-row {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 18px;
-  margin-top: 24px;
 }
 
 .blog-search-box {
@@ -2323,60 +2488,15 @@
 
 /* ================= 9. CONTACT PAGE STYLES ================= */
 
-/* Contact page banner with the medical blue bg image */
+/* Contact page banner — uses shared page-banner-bg.png set above */
 .contact-banner-section {
   position: relative;
   overflow: hidden;
-  background: transparent !important;
-  padding-bottom: 0;
 }
 
+/* Hide the old contact-banner-bg div if still in JSX */
 .contact-banner-bg {
-  position: absolute;
-  inset: 0;
-  background-image: url('/contact-hero-bg.png');
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-  opacity: 0.55;
-  z-index: 0;
-}
-
-/* Dark gradient overlay so text stays readable */
-.contact-banner-section::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    160deg,
-    rgba(14, 30, 48, 0.82) 0%,
-    rgba(21, 60, 100, 0.72) 50%,
-    rgba(14, 30, 48, 0.85) 100%
-  );
-  z-index: 1;
-}
-
-.contact-banner-pill {
-  background: rgba(255,255,255,0.15) !important;
-  border: 1px solid rgba(255,255,255,0.3) !important;
-  color: var(--pure-white) !important;
-  backdrop-filter: blur(8px);
-}
-.contact-banner-pill span { color: var(--pure-white) !important; }
-
-.contact-banner-title {
-  color: #ffffff !important;
-  text-shadow: 0 2px 12px rgba(0,0,0,0.45);
-}
-
-.contact-banner-highlight {
-  color: var(--medical-gold) !important;
-  text-shadow: 0 2px 12px rgba(0,0,0,0.3);
-}
-
-.contact-banner-sub {
-  color: rgba(255,255,255,0.95) !important;
-  text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+  display: none;
 }
 
 
@@ -5409,7 +5529,11 @@
 
 .hero-s1-title {
   color: #fff !important;
-  font-size: clamp(2.4rem, 4vw, 3.6rem) !important;
+  font-size: clamp(1.9rem, 3vw, 2.9rem) !important;
+}
+/* Force "Launch Your Virtual Clinic" onto one line */
+.hero-s1-title .hero-overlay-line:first-child {
+  white-space: nowrap;
 }
 .hero-s1-gold-line {
   color: var(--medical-gold) !important;
@@ -5531,22 +5655,22 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  background: var(--deep-navy);
+  background: var(--royal-blue);
   color: var(--pure-white);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: var(--radius-full);
   padding: 17px 36px;
   font-weight: 600;
   font-size: 1.15rem;
   text-decoration: none;
   transition: all 0.3s ease;
-  box-shadow: 0 8px 24px -4px rgba(23,44,59,0.35);
-  border: none;
+  box-shadow: var(--shadow-blue);
   position: relative;
   overflow: hidden;
 }
 
 .hero-btn-book:hover {
-  background: var(--royal-blue);
+  background: var(--royal-blue-hover);
   transform: translateY(-2px);
   box-shadow: 0 12px 28px -4px rgba(39,124,185,0.45);
 }
@@ -5560,7 +5684,7 @@
   color: var(--medical-gold);
   border: 2px solid var(--medical-gold);
   border-radius: var(--radius-full);
-  padding: 15px 32px;
+  padding: 15px 34px;
   font-weight: 600;
   font-size: 1.15rem;
   text-decoration: none;
@@ -5571,7 +5695,7 @@
   background: var(--medical-gold);
   color: var(--deep-navy);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px -4px rgba(235,167,30,0.4);
+  box-shadow: 0 12px 28px -4px rgba(235,167,30,0.45);
 }
 
 /* Floating badge — Your Health Our Priority */
@@ -5633,6 +5757,8 @@
   .hero-content-overlay { justify-content: center; padding: 0 20px; max-width: 100%; }
   .hero-content-inner { max-width: 100%; gap: 14px; }
   .hero-overlay-title { font-size: 1.8rem; }
+  /* Allow wrapping on small screens */
+  .hero-s1-title .hero-overlay-line:first-child { white-space: normal; }
   .hero-overlay-logo { height: 42px; }
   .hero-btn-book, .hero-btn-explore { padding: 11px 20px; font-size: 0.95rem; }
   .hero-feat-item { font-size: 0.75rem; }
@@ -5746,20 +5872,20 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--deep-navy);
+  background: var(--royal-blue);
   color: var(--pure-white);
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: var(--radius-full);
   padding: 13px 26px;
   font-weight: 600;
   font-size: 0.95rem;
   text-decoration: none;
   transition: all 0.3s ease;
-  box-shadow: 0 8px 24px -4px rgba(23,44,59,0.35);
+  box-shadow: var(--shadow-blue);
 }
 
 .hero-btn-book:hover {
-  background: var(--royal-blue);
+  background: var(--royal-blue-hover);
   transform: translateY(-2px);
   box-shadow: 0 12px 28px -4px rgba(39,124,185,0.45);
 }
@@ -5783,6 +5909,7 @@
   background: var(--medical-gold);
   color: var(--deep-navy);
   transform: translateY(-2px);
+  box-shadow: 0 12px 28px -4px rgba(235,167,30,0.45);
 }
 
 /* Feature pills row */
@@ -5931,45 +6058,38 @@
 }
 
 /* Banner section — blue medical image background */
-.why-choose-page-wrapper .page-banner-section {
-  position: relative;
-  background-image: url('/why-choose-banner-bg.png') !important;
-  background-size: cover !important;
-  background-position: center top !important;
-  background-repeat: no-repeat !important;
-  min-height: 420px;
-  overflow: hidden;
+.why-choose-banner-section {
+  background: var(--deep-navy) !important;
+  padding-top: 140px !important;
+  padding-bottom: 0 !important;
+  min-height: 350px !important;
 }
 
-/* Dark overlay so text stays readable */
-.why-choose-page-wrapper .page-banner-section::before {
+/* Background image at reduced opacity */
+.why-choose-banner-section::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(23, 44, 59, 0.45);
+  background-image: url('/why-choose-banner-bg.png');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  opacity: 0.30;
   z-index: 0;
 }
 
-.why-choose-page-wrapper .page-banner-section .container,
-.why-choose-page-wrapper .page-banner-section .ecg-line-wrapper {
-  position: relative;
+/* Dark overlay on top of image for text readability */
+.why-choose-banner-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(10, 22, 40, 0.55) 0%,
+    rgba(14, 40, 72, 0.40) 50%,
+    rgba(10, 22, 40, 0.55) 100%
+  );
   z-index: 1;
-}
-
-/* White text on the dark overlay */
-.why-choose-page-wrapper .page-banner-section .page-banner-title,
-.why-choose-page-wrapper .page-banner-section .page-banner-subtitle,
-.why-choose-page-wrapper .page-banner-section .subhead-pill {
-  color: var(--pure-white) !important;
-}
-
-.why-choose-page-wrapper .page-banner-section .highlight-text-royal {
-  color: var(--medical-gold) !important;
-}
-
-/* Other sections — normal white background */
-.why-choose-page-wrapper section {
-  background: transparent !important;
 }
 
 /* Keep cards/tables opaque so they read cleanly over the texture */
@@ -5999,7 +6119,7 @@
   gap: 20px;
 }
 
-/* Card base */
+/* Card — base style */
 .wcu-reason-card {
   position: relative;
   border-radius: 20px;
@@ -6011,38 +6131,33 @@
   gap: 12px;
   overflow: hidden;
   border: none;
-  transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s ease, background 0.3s ease;
+  transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s ease;
 }
 
-/* Blue card — solid royal blue background */
-.wcu-reason-card-blue {
+/* Blue variant */
+.wcu-card-blue {
   background: var(--royal-blue);
   box-shadow: 0 8px 28px -4px rgba(39, 124, 185, 0.35);
 }
 
-/* Gold card — solid medical gold background */
-.wcu-reason-card-gold {
+/* Gold variant */
+.wcu-card-gold {
   background: var(--medical-gold);
   box-shadow: 0 8px 28px -4px rgba(235, 167, 30, 0.35);
 }
 
 @media (hover: hover) {
-  .wcu-reason-card:hover {
+  .wcu-card-blue:hover {
     transform: translateY(-7px);
+    box-shadow: 0 16px 40px -6px rgba(39, 124, 185, 0.50);
   }
-  /* Blue cards → gold on hover */
-  .wcu-reason-card-blue:hover {
-    background: var(--medical-gold) !important;
-    box-shadow: 0 16px 40px -6px rgba(235, 167, 30, 0.45) !important;
-  }
-  /* Gold cards → blue on hover */
-  .wcu-reason-card-gold:hover {
-    background: var(--royal-blue) !important;
-    box-shadow: 0 16px 40px -6px rgba(39, 124, 185, 0.45) !important;
+  .wcu-card-gold:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 16px 40px -6px rgba(235, 167, 30, 0.50);
   }
 }
 
-/* Corner accent — white semi-transparent on colored bg */
+/* Corner accent */
 .wcu-corner-accent {
   position: absolute;
   top: 0;
@@ -6050,12 +6165,10 @@
   width: 52px;
   height: 52px;
   clip-path: polygon(0 0, 100% 0, 0 100%);
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.18);
 }
-.wcu-corner-blue { background: rgba(255,255,255,0.2); }
-.wcu-corner-gold { background: rgba(255,255,255,0.2); }
 
-/* Icon circle — white semi-transparent */
+/* Icon circle */
 .wcu-reason-icon {
   width: 68px;
   height: 68px;
@@ -6068,36 +6181,19 @@
   color: #fff;
 }
 
-.wcu-reason-icon-blue { background: rgba(255,255,255,0.22); color: #fff; }
-.wcu-reason-icon-gold { background: rgba(255,255,255,0.22); color: var(--deep-navy); }
-
 /* Title */
 .wcu-reason-title {
   font-size: 1.1rem;
   font-weight: 700;
   letter-spacing: -0.01em;
+  color: #fff;
 }
-
-.wcu-reason-title-blue { color: #fff; }
-.wcu-reason-title-gold { color: var(--deep-navy); }
 
 /* Description */
 .wcu-reason-desc {
   font-size: 0.875rem;
   line-height: 1.65;
-}
-
-.wcu-reason-card-blue .wcu-reason-desc { color: rgba(255,255,255,0.85); }
-.wcu-reason-card-gold .wcu-reason-desc { color: rgba(23,44,59,0.82); }
-
-/* Hover — swap icon/title colors too */
-@media (hover: hover) {
-  .wcu-reason-card-blue:hover .wcu-reason-icon-blue { color: var(--deep-navy); }
-  .wcu-reason-card-blue:hover .wcu-reason-title-blue { color: var(--deep-navy) !important; }
-  .wcu-reason-card-blue:hover .wcu-reason-desc { color: rgba(23,44,59,0.82); }
-  .wcu-reason-card-gold:hover .wcu-reason-icon-gold { color: #fff; }
-  .wcu-reason-card-gold:hover .wcu-reason-title-gold { color: #fff !important; }
-  .wcu-reason-card-gold:hover .wcu-reason-desc { color: rgba(255,255,255,0.85); }
+  color: rgba(255, 255, 255, 0.90);
 }
 
 @media (max-width: 1080px) {
@@ -6525,8 +6621,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
-  align-items: start;
-  min-height: 340px;
+  align-items: stretch;
 }
 
 .testi-card {
@@ -6539,6 +6634,7 @@
   box-shadow: 0 4px 24px rgba(23,44,59,0.07);
   border: 1px solid rgba(39,124,185,0.08);
   transition: box-shadow 0.25s ease, transform 0.25s ease;
+  height: 100%;
 }
 
 @media (hover: hover) {
@@ -6549,8 +6645,41 @@
 }
 
 .testi-card-center {
-  box-shadow: 0 8px 36px rgba(39,124,185,0.16);
-  border-color: rgba(39,124,185,0.18);
+  background: var(--royal-blue);
+  border-color: var(--royal-blue);
+  box-shadow: 0 16px 48px rgba(39,124,185,0.35);
+  transform: translateY(-8px);
+}
+
+.testi-card-center .testi-quote-icon {
+  color: rgba(255,255,255,0.5);
+}
+
+.testi-card-center .testi-text {
+  color: rgba(255,255,255,0.92);
+}
+
+.testi-card-center .testi-author {
+  border-top-color: rgba(255,255,255,0.15);
+}
+
+.testi-card-center .testi-name {
+  color: #fff;
+}
+
+.testi-card-center .testi-role {
+  color: var(--medical-gold);
+}
+
+.testi-card-center .testi-location {
+  color: rgba(255,255,255,0.6);
+}
+
+@media (hover: hover) {
+  .testi-card-center:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 56px rgba(39,124,185,0.45);
+  }
 }
 
 .testi-quote-icon {
@@ -7287,14 +7416,15 @@ p {
 /* Re-enable ONLY on specific sections where the underline has purpose */
 .split-header-row .section-title-large::after,
 .wwa-text .section-title-large::after,
-.about-who-text .section-title-large::after {
+.about-who-text .section-title-large::after,
+.about-who-text-centered .section-title-large::after {
   display: block;
   content: '';
   height: 2px;
   width: 40px;
   background: var(--medical-gold);
   border-radius: 1px;
-  margin: 12px 0 0;
+  margin: 12px auto 0;
 }
 
 /* ── 4. SERVICE CARDS: flat icon, not gradient ─────────────────── */
@@ -7394,7 +7524,7 @@ p {
 }
 
 /* ── 12. TESTIMONIAL CARDS: editorial quote style ──────────────── */
-.testi-card {
+.testi-card:not(.testi-card-center) {
   border-radius: 10px !important;
   border: 1px solid var(--slate-200) !important;
   box-shadow: none !important;
@@ -7410,16 +7540,7 @@ p {
 }
 
 /* ── 14. MVG FLOAT CARDS: softer, more grounded ───────────────── */
-.mvg-card {
-  border-radius: 14px !important;
-  border: 1px solid var(--slate-200) !important;
-  box-shadow: 0 2px 8px -2px rgba(0,0,0,0.08) !important;
-}
-@media (hover: hover) {
-  .mvg-card:hover {
-    box-shadow: 0 8px 24px -4px rgba(39,124,185,0.14) !important;
-  }
-}
+/* mvg-card styles managed in the about-mission section above */
 
 /* ── 15. WHO WE ARE DOCTOR IMAGE: no outline artifact ─────────── */
 .wwa-doctor-img {
@@ -7473,25 +7594,35 @@ p {
 
 /* Hero Banner */
 .legal-hero-banner {
-  background: linear-gradient(135deg, var(--deep-navy) 0%, #1b3a52 55%, #122a3f 100%);
+  background-image: url('/page-banner-bg.png') !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-color: transparent !important;
   padding: 100px 0 0;
   position: relative;
   overflow: hidden;
+  min-height: 350px;
 }
 
+/* Dark overlay so text stays readable over the photo */
 .legal-hero-banner::before {
   content: '';
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse 60% 50% at 80% 50%, rgba(39,124,185,0.18) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 60% at 10% 80%, rgba(235,167,30,0.08) 0%, transparent 60%);
+  background: linear-gradient(
+    135deg,
+    rgba(23, 44, 59, 0.88) 0%,
+    rgba(23, 44, 59, 0.75) 60%,
+    rgba(23, 44, 59, 0.60) 100%
+  );
   pointer-events: none;
+  z-index: 0;
 }
 
 .legal-hero-inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -8137,5 +8268,218 @@ p {
   }
   .legal-data-card {
     padding: 14px 14px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SITE-WIDE UI CONSISTENCY & RESPONSIVE POLISH
+   Applied last so specificity wins across all pages
+════════════════════════════════════════════════════════════ */
+
+/* ── 0a. WHO WE ARE — centred stacked layout ── */
+.about-who-text-centered {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 760px;
+  margin: 0 auto 48px;
+}
+.about-who-text-centered .section-title-large::after {
+  margin: 12px auto 0;
+}
+.about-who-text-centered .lead-paragraph {
+  max-width: 640px;
+}
+.about-who-bullets-centered {
+  align-items: center;
+}
+.about-who-stats-row {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.about-who-stats-row .about-stat-card {
+  flex: 1;
+  min-width: 200px;
+  max-width: 320px;
+}
+@media (max-width: 600px) {
+  .about-who-stats-row {
+    flex-direction: column;
+    align-items: center;
+  }
+  .about-who-stats-row .about-stat-card {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+/* ── 0. REMOVE GOLD DOT FROM ALL SUBHEAD PILLS ── */
+.gold-dot {
+  display: none !important;
+}
+
+/* ── 1. BANNER PILL ON DARK BACKGROUNDS
+   Compound selector (0,2,0) beats single-class late overrides (0,1,0)
+   so the white frosted-glass pill is restored on all banner sections. ── */
+.subhead-pill.page-banner-pill-white {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: var(--pure-white) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.subhead-pill.page-banner-pill-white span {
+  color: var(--pure-white) !important;
+}
+
+/* ── 2. EQUAL-HEIGHT CARD GRIDS
+   Ensure every card row is uniform height across all inner pages. ── */
+.wcu-cards-grid,
+.about-offers-grid,
+.values-grid,
+.home-services-grid,
+.home-pillars-grid {
+  align-items: stretch;
+}
+.wcu-reason-card,
+.about-offer-card,
+.value-item-card,
+.home-service-card,
+.pillar-item-card {
+  height: 100%;
+}
+
+/* ── 3. FORM RADIO PILLS — wrap on narrow screens ── */
+.radio-pills-group {
+  flex-wrap: wrap;
+}
+
+/* ── 4. CONTACT SOCIAL LINKS — wrap on mobile ── */
+.social-links-row {
+  flex-wrap: wrap;
+}
+
+/* ── 5. SERVICES FILTER CHIPS — wrap on mobile ── */
+.services-filter-chips {
+  flex-wrap: wrap;
+}
+
+/* ── 6. SECTION HEAD CENTER — consistent bottom margin ── */
+.section-head-center {
+  margin-bottom: 52px;
+}
+
+/* ── 7. TYPOGRAPHY: 480px breakpoints ── */
+@media (max-width: 480px) {
+  .page-banner-title {
+    font-size: 1.75rem !important;
+  }
+  .page-banner-subtitle {
+    font-size: 0.92rem !important;
+  }
+  .section-title-large {
+    font-size: 1.55rem !important;
+  }
+  .page-banner-section {
+    min-height: auto !important;
+    padding-top: 110px !important;
+    padding-bottom: 32px !important;
+  }
+  .wcu-reason-card {
+    padding: 28px 18px 24px !important;
+  }
+  .about-offer-card {
+    padding: 28px 18px 24px !important;
+  }
+  .mvg-title {
+    font-size: 1.3rem !important;
+  }
+  .contact-two-column-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .about-who-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .security-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+  .section-head-center {
+    margin-bottom: 36px;
+  }
+  .wcu-cards-main-heading {
+    font-size: 1.75rem !important;
+  }
+}
+
+/* ── 8. TABLET ADJUSTMENTS 600–900px ── */
+@media (max-width: 768px) {
+  .blog-toolbar-row {
+    gap: 14px;
+  }
+  .blog-search-box {
+    max-width: 100%;
+  }
+  .services-filter-bar-wrapper {
+    top: 60px;
+  }
+  .blog-filter-bar-wrapper {
+    top: 60px;
+  }
+  .about-cta-bar {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+  .cta-buttons {
+    justify-content: center;
+  }
+}
+
+/* ── 9. COMPARISON TABLE — readable on tablet ── */
+@media (max-width: 900px) {
+  .comparison-table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .comp-table-header,
+  .comp-table-row {
+    min-width: 600px;
+  }
+}
+
+/* ── 10. SECURITY SECTION GRID — single col on tablet ── */
+@media (max-width: 900px) {
+  .security-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+/* ── 11. MVG SECTION — stack on mobile ── */
+@media (max-width: 540px) {
+  .mvg-cards-grid {
+    max-width: 340px !important;
+  }
+  .mvg-card {
+    margin-top: 48px !important;
+  }
+}
+
+/* ── 12. ABOUT WHO GRID — single col responsive fix ── */
+@media (max-width: 768px) {
+  .about-who-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+/* ── 13. CONTACT MAP — full width responsive ── */
+@media (max-width: 480px) {
+  .contact-map-embed iframe {
+    height: 180px !important;
   }
 }

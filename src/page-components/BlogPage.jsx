@@ -142,50 +142,56 @@ export default function BlogPage() {
   return (
     <div className="page-wrapper blog-page-wrapper">
       {/* 1. Header Banner */}
-      <section className="page-banner-section">
-        <div className="container">
+      <section className="page-banner-section blog-banner-section">
+        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <div className="page-banner-content">
-            <div className="subhead-pill">
+            <div className="subhead-pill page-banner-pill-white">
               <span className="gold-dot"></span>
               <span>CLINICAL RESEARCH & INSIGHTS</span>
             </div>
-            <h1 className="page-banner-title heading-playfair">
+            <h1 className="page-banner-title heading-playfair page-banner-title-white">
               The Medical Journal of <br />
-              <span className="highlight-text-royal">DocMotez.</span>
+              <span className="highlight-text-gold">DocMotez.</span>
             </h1>
-            <p className="page-banner-subtitle">
+            <p className="page-banner-subtitle page-banner-subtitle-white">
               Evidence-based medical publications, clinical case commentaries, and healthcare
               advancements authored by board-certified medical specialists.
             </p>
+          </div>
+        </div>
+        <div style={{ position: 'relative', zIndex: 2 }}>
+          <ECGLine height={35} className="mt-20" />
+        </div>
+      </section>
 
-            {/* Search & Filter Toolbar */}
-            <div className="blog-toolbar-row">
-              <div className="blog-search-box">
-                <Search size={18} className="search-icon" />
-                <input
-                  type="text"
-                  placeholder="Search clinical topics, symptoms, or physicians..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                />
-              </div>
+      {/* Search & Filter Toolbar — below banner */}
+      <div className="blog-filter-bar-wrapper">
+        <div className="container">
+          <div className="blog-toolbar-row">
+            <div className="blog-search-box">
+              <Search size={18} className="search-icon" />
+              <input
+                type="text"
+                placeholder="Search clinical topics, symptoms, or physicians..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+            </div>
 
-              <div className="blog-category-chips">
-                {categories.map((cat) => (
-                  <button
-                    key={cat}
-                    className={`cat-chip-btn ${selectedCategory === cat ? 'cat-chip-active' : ''}`}
-                    onClick={() => setSelectedCategory(cat)}
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
+            <div className="blog-category-chips">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  className={`cat-chip-btn ${selectedCategory === cat ? 'cat-chip-active' : ''}`}
+                  onClick={() => setSelectedCategory(cat)}
+                >
+                  {cat}
+                </button>
+              ))}
             </div>
           </div>
         </div>
-        <ECGLine height={35} className="mt-20" />
-      </section>
+      </div>
 
       {/* 2. Articles Grid */}
       <section className="blog-catalog-section">

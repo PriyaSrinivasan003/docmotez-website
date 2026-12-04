@@ -69,25 +69,27 @@ export default function WhyChooseUsPage() {
   return (
     <div className="page-wrapper why-choose-page-wrapper">
       {/* 1. Header Banner */}
-      <section className="page-banner-section">
-        <div className="container">
+      <section className="page-banner-section why-choose-banner-section">
+        <div className="container" style={{ position: 'relative', zIndex: 3 }}>
           <div className="page-banner-content">
-            <div className="subhead-pill">
+            <div className="subhead-pill page-banner-pill-white">
               <span className="gold-dot"></span>
               <span>THE CLINICAL ADVANTAGE</span>
             </div>
-            <h1 className="page-banner-title heading-playfair">
+            <h1 className="page-banner-title heading-playfair page-banner-title-white">
               Why Doctors & Patients <br />
-              <span className="highlight-text-royal">Trust DocMotez.</span>
+              <span className="highlight-text-gold">Trust DocMotez.</span>
             </h1>
-            <p className="page-banner-subtitle">
+            <p className="page-banner-subtitle page-banner-subtitle-white">
               We did not build another generic tele-doctor app. We engineered a robust,
               institution-grade medical infrastructure that prioritizes clinical precision,
               patient privacy, and transparent healthcare outcomes.
             </p>
           </div>
         </div>
-        <ECGLine height={35} className="mt-20" />
+        <div style={{ position: 'relative', zIndex: 3, marginTop: '24px' }}>
+          <ECGLine height={35} />
+        </div>
       </section>
 
       {/* 2. Why Choose Us — 8 Reason Cards */}
@@ -108,60 +110,50 @@ export default function WhyChooseUsPage() {
               {
                 icon: Award,
                 title: 'Quality',
-                color: 'blue',
                 desc: 'If your offering provides superior quality compared to competitors, highlighting this can be compelling.',
               },
               {
                 icon: Tag,
                 title: 'Price',
-                color: 'gold',
                 desc: 'Competitive pricing or value for money can be a significant deciding factor.',
               },
               {
                 icon: Star,
                 title: 'Reputation',
-                color: 'blue',
                 desc: 'A strong reputation for reliability, trustworthiness, and customer satisfaction can set you apart.',
               },
               {
                 icon: ShieldCheck,
                 title: 'Expertise',
-                color: 'gold',
                 desc: 'Demonstrating expertise, knowledge, and experience in your field can instill confidence in potential customers.',
               },
               {
                 icon: Wrench,
                 title: 'Customization',
-                color: 'gold',
                 desc: 'Providing tailored solutions or personalized experiences can appeal to customers looking for specific needs or preferences.',
               },
               {
                 icon: PenLine,
                 title: 'Write for Us',
-                color: 'blue',
                 desc: 'Ease of use, accessibility, and convenience can be major selling points. Offering convenient features such as online ordering.',
               },
               {
                 icon: Receipt,
                 title: 'Accounts & Billing',
-                color: 'gold',
                 desc: 'Highlighting innovative features, technology, or approaches can differentiate you from competitors and appeal to customers seeking cutting-edge solutions.',
               },
               {
                 icon: BookOpen,
                 title: 'Documentation',
-                color: 'blue',
                 desc: 'Exceptional customer service, including responsiveness, helpfulness, and support, can create positive experiences and foster loyalty.',
               },
-            ].map((card) => (
-              <div key={card.title} className={`wcu-reason-card wcu-reason-card-${card.color}`}>
-                {/* Corner accent */}
-                <div className={`wcu-corner-accent wcu-corner-${card.color}`}></div>
-                {/* Icon */}
-                <div className={`wcu-reason-icon wcu-reason-icon-${card.color}`}>
+            ].map((card, idx) => (
+              <div key={card.title} className={`wcu-reason-card ${(idx + Math.floor(idx / 4)) % 2 === 0 ? 'wcu-card-blue' : 'wcu-card-gold'}`}>
+                <div className="wcu-corner-accent"></div>
+                <div className="wcu-reason-icon">
                   <card.icon size={30} />
                 </div>
-                <h3 className={`wcu-reason-title wcu-reason-title-${card.color}`}>{card.title}</h3>
+                <h3 className="wcu-reason-title">{card.title}</h3>
                 <p className="wcu-reason-desc">{card.desc}</p>
               </div>
             ))}

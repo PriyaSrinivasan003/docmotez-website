@@ -28,7 +28,7 @@ const docmotezOfficialServices = [
   {
     id: 'patient-management',
     number: '01',
-    title: 'PATIENT MANAGEMENT',
+    title: 'Patient Management',
     category: 'Patient Care',
     icon: Users,
     intro: 'Once the patient has been added by the clinics, the patient registrations has been done. The patient can sign in by entering their registered email and password.',
@@ -43,7 +43,7 @@ const docmotezOfficialServices = [
   {
     id: 'doctor-management',
     number: '02',
-    title: 'DOCTOR MANAGEMENT',
+    title: 'Doctor Management',
     category: 'Clinical Operations',
     icon: Building2,
     intro: 'This app is used by the doctor to manage the details of Doctor, Doctor schedule, consultations fees. It is useful for the doctors to view all his appointments prior at any time. Doctor can change or modify his time based on his availability.',
@@ -58,7 +58,7 @@ const docmotezOfficialServices = [
   {
     id: 'book-appointment',
     number: '03',
-    title: 'BOOK APPOINTMENT',
+    title: 'Book Appointment',
     category: 'Patient Care',
     icon: Calendar,
     intro: 'The Appointment and Consultation feature of DocMotez revolutionizes how patients connect with healthcare providers, offering a seamless, user-friendly system for scheduling appointments and conducting virtual consultations.',
@@ -74,7 +74,7 @@ const docmotezOfficialServices = [
   {
     id: 'video-consultation',
     number: '04',
-    title: 'VIDEO CONSULTATION',
+    title: 'Video Consultation',
     category: 'Telehealth',
     icon: Video,
     intro: 'The Video Consultation feature of DocMotez revolutionizes healthcare delivery by providing a secure, user-friendly platform for remote medical consultations. This feature bridges the gap between patients and healthcare providers, offering convenient access to medical expertise regardless of geographical barriers.',
@@ -104,7 +104,7 @@ const docmotezOfficialServices = [
   {
     id: 'my-vitals',
     number: '06',
-    title: 'MY VITALS',
+    title: 'My Vitals',
     category: 'Patient Care',
     icon: Activity,
     intro: 'My Vitals Management is a cutting-edge feature of the DocMotez platform, designed to empower patients in monitoring and managing their health while providing healthcare providers with real-time, accurate patient data.',
@@ -120,7 +120,7 @@ const docmotezOfficialServices = [
   {
     id: 'family-management',
     number: '07',
-    title: 'FAMILY MANAGEMENT',
+    title: 'Family Management',
     category: 'Patient Care',
     icon: Users,
     intro: 'The Family Management feature of DocMotez is designed to streamline healthcare coordination for families, making it easier for users to manage health information, appointments, and care for their loved ones. This comprehensive tool empowers family caregivers with the resources they need to ensure the best possible care for every family member.',
@@ -136,7 +136,7 @@ const docmotezOfficialServices = [
   {
     id: 'pharmacy-management',
     number: '08',
-    title: 'PHARMACY MANAGEMENT',
+    title: 'Pharmacy Management',
     category: 'Clinical Operations',
     icon: Pill,
     intro: 'The Pharmacy Management feature of DocMotez is a comprehensive solution designed to optimize pharmacy operations, enhance patient care, and facilitate seamless communication between pharmacists, healthcare providers, and patients.',
@@ -155,7 +155,7 @@ const docmotezOfficialServices = [
   {
     id: 'health-records',
     number: '09',
-    title: 'HEALTH RECORDS',
+    title: 'Health Records',
     category: 'Health Records',
     icon: FileText,
     intro: 'The Health Records feature of DocMotez is a state-of-the-art, comprehensive electronic health record (EHR) system designed to securely store, manage, and share patient health information. It serves as the cornerstone of the DocMotez platform, facilitating seamless communication between patients, healthcare providers, and other authorized stakeholders.',
@@ -170,7 +170,7 @@ const docmotezOfficialServices = [
   {
     id: 'schedules-management',
     number: '10',
-    title: 'SCHEDULES MANAGEMENT',
+    title: 'Schedules Management',
     category: 'Clinical Operations',
     icon: Clock,
     intro: 'The Schedule Management for Doctors feature in DocMotez is a powerful, intuitive tool designed to help healthcare providers optimize their time, streamline their practice, and improve patient care. This feature offers a comprehensive suite of scheduling tools tailored to the unique needs of medical professionals.',
@@ -185,7 +185,7 @@ const docmotezOfficialServices = [
   {
     id: 'multilingual-access',
     number: '11',
-    title: 'MULTILINGUAL  ACCESS',
+    title: 'Multilingual Access',
     category: 'Universal Access',
     icon: Globe2,
     intro: 'Multilingual access ensures an application can serve users who speak different languages, improving accessibility, user experience, and global reach.',
@@ -200,7 +200,7 @@ const docmotezOfficialServices = [
   {
     id: 'ai-powered-voice-over',
     number: '12',
-    title: 'AI-POWERED VOICE-OVER',
+    title: 'AI-Powered Voice-Over',
     category: 'Innovation',
     icon: Mic,
     intro: 'AI-powered voice over technologies have revolutionized the way voice overs are created and used.',
@@ -227,62 +227,51 @@ export default function ServicesPage() {
 
   return (
     <div className="page-wrapper services-page-wrapper">
-      {/* 1. Official Banner with User-Supplied Title Image — Full Width */}
-      <section className="official-services-hero">
-        <div className="services-title-image-card">
-          {/* Full-width background image */}
-          <img
-            src="/services-hero-full.png"
-            alt="Our Services - DocMotez Clinical Ecosystem"
-            className="services-title-bg-img"
-          />
-
-          {/* Content Overlaid Directly on the Image */}
-          <div className="services-title-overlay">
-            <div className="container">
-              <div className="services-title-inner-content">
-                <div className="subhead-pill-white">
-                  <span className="gold-dot"></span>
-                  <span>DocMotez HEALTHCARE SUITE</span>
-                </div>
-
-                <h1 className="services-banner-h1 heading-playfair">
-                  Our Services
-                </h1>
-
-                <p className="services-banner-p">
-                  Take control of your health journey with our DocMotez mobile application. Download the app now and start your path to a healthier, happier you.
-                </p>
-
-                <div className="services-banner-actions">
-                  <a
-                    href="https://play.google.com/store/apps/details?id=com.docmotez.doctor"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-gold-shine btn-gold-accent banner-cta-btn"
-                  >
-                    <FaGooglePlay size={16} />
-                    <span>Doctor Clinical App</span>
-                  </a>
-
-                  <a
-                    href="https://play.google.com/store/apps/details?id=com.docmotez.patient"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-gold-shine btn-primary-blue banner-cta-btn"
-                  >
-                    <FaGooglePlay size={16} />
-                    <span>Download Patient App</span>
-                  </a>
-                </div>
-              </div>
+      {/* 1. Banner */}
+      <section className="page-banner-section services-banner-section">
+        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+          <div className="page-banner-content">
+            <div className="subhead-pill page-banner-pill-white">
+              <span className="gold-dot"></span>
+              <span>DOCMOTEZ HEALTHCARE SUITE</span>
+            </div>
+            <h1 className="page-banner-title heading-playfair page-banner-title-white">
+              Our <span className="highlight-text-gold">Services</span>
+            </h1>
+            <p className="page-banner-subtitle page-banner-subtitle-white">
+              Take control of your health journey with our DocMotez mobile application. Download the app now and start your path to a healthier, happier you.
+            </p>
+            <div className="services-banner-actions">
+              <a
+                href="https://play.google.com/store/apps/details?id=com.docmotez.doctor"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-gold-shine btn-gold-accent banner-cta-btn"
+              >
+                <FaGooglePlay size={16} />
+                <span>Doctor Clinical App</span>
+              </a>
+              <a
+                href="https://play.google.com/store/apps/details?id=com.docmotez.patient"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-gold-shine btn-primary-blue banner-cta-btn"
+              >
+                <FaGooglePlay size={16} />
+                <span>Download Patient App</span>
+              </a>
             </div>
           </div>
         </div>
+        <div style={{ position: 'relative', zIndex: 2 }}>
+          <ECGLine height={40} className="mt-20" />
+        </div>
+      </section>
 
-        {/* Category Quick Filter */}
+      {/* Category Filter — below banner */}
+      <div className="services-filter-bar-wrapper">
         <div className="container">
-          <div className="services-nav-filter-bar mt-28">
+          <div className="services-nav-filter-bar">
             {categories.map((cat) => (
               <button
                 key={cat}
@@ -294,8 +283,7 @@ export default function ServicesPage() {
             ))}
           </div>
         </div>
-        <ECGLine height={40} className="mt-20" />
-      </section>
+      </div>
 
       {/* 2. Official 12 Services Detailed Alternating Sections (Exact Content from docmotez.com/services/) */}
       <section className="official-services-body-section">

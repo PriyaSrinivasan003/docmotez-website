@@ -391,7 +391,7 @@ export default function HomePage() {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
             <h2 className="compliance-title heading-playfair">
-              Built on <span className="text-gold">Trust</span> &amp; Compliance
+              Built on Trust &amp; Compliance
             </h2>
             <p className="compliance-subtitle">
               Every layer of DocMotez is designed to meet the highest global and national standards

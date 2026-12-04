@@ -308,17 +308,18 @@ img[src*="og-image"],
 }
 
 .btn-gold-accent {
-  background-color: var(--medical-gold);
-  color: var(--deep-navy);
-  font-weight: 700;
-  padding: 13px 26px 13px 28px;
-  border: none;
-  box-shadow: var(--shadow-gold);
+  background-color: transparent;
+  color: var(--medical-gold);
+  font-weight: 600;
+  padding: 12px 26px 12px 28px;
+  border: 2px solid var(--medical-gold);
+  box-shadow: none;
 }
 
 @media (hover: hover) {
   .btn-gold-accent:hover {
-    background-color: var(--medical-gold-hover);
+    background-color: var(--medical-gold);
+    color: var(--deep-navy);
     transform: translateY(-2px);
     box-shadow: 0 12px 28px -2px rgba(235, 167, 30, 0.45);
   }
@@ -326,16 +327,16 @@ img[src*="og-image"],
 
 .btn-outline-navy {
   background-color: transparent;
-  color: var(--deep-navy);
-  border: 1.5px solid var(--deep-navy);
+  color: var(--medical-gold);
+  border: 2px solid var(--medical-gold);
   padding: 12px 24px 12px 26px;
 }
 
 @media (hover: hover) {
   .btn-outline-navy:hover {
-    background-color: var(--ice-blue);
-    border-color: var(--royal-blue);
-    color: var(--royal-blue);
+    background-color: var(--medical-gold);
+    color: var(--deep-navy);
     transform: translateY(-2px);
+    box-shadow: 0 12px 28px -2px rgba(235, 167, 30, 0.45);
   }
 }

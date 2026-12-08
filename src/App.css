@@ -2133,10 +2133,42 @@
   margin-bottom: 22px;
 }
 
+.w-full { width: 100%; }
+
 .s-box-btns {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+/* Security box buttons: same pill shape as hero but compact size */
+.s-box-btns .hero-btn-book,
+.s-box-btns .hero-btn-explore {
+  padding: 13px 24px;
+  font-size: 0.95rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.btn-solid-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #ffffff;
+  color: var(--deep-navy);
+  border: 2px solid #ffffff;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.btn-solid-white:hover {
+  background: #f0f4ff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -4px rgba(255,255,255,0.3);
 }
 
 .btn-outline-white {
@@ -7420,10 +7452,7 @@ p {
 }
 
 /* Re-enable ONLY on specific sections where the underline has purpose */
-.split-header-row .section-title-large::after,
-.wwa-text .section-title-large::after,
-.about-who-text .section-title-large::after,
-.about-who-text-centered .section-title-large::after {
+.about-who-text .section-title-large::after {
   display: block;
   content: '';
   height: 2px;
@@ -8291,9 +8320,7 @@ p {
   max-width: 760px;
   margin: 0 auto 48px;
 }
-.about-who-text-centered .section-title-large::after {
-  margin: 12px auto 0;
-}
+
 .about-who-text-centered .lead-paragraph {
   max-width: 640px;
 }

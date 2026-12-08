@@ -38,6 +38,8 @@ const docmotezOfficialServices = [
     ],
     image: 'https://mle14q4hkq33.i.optimole.com/w:560/h:400/q:mauto/ig:avif/https://docmotez.com/wp-content/uploads/2025/01/patient-removebg-preview.png',
     fallbackBadge: 'Patient Portal',
+    appLink: 'https://play.google.com/store/apps/details?id=com.docmotez.patient',
+    appLabel: 'Open in Patient App',
     imagePosition: 'right',
   },
   {
@@ -53,6 +55,8 @@ const docmotezOfficialServices = [
     ],
     image: 'https://mle14q4hkq33.i.optimole.com/w:720/h:480/q:mauto/ig:avif/https://docmotez.com/wp-content/uploads/2024/10/online-doctor-concept.png',
     fallbackBadge: 'Doctor Console',
+    appLink: 'https://play.google.com/store/apps/details?id=com.docmotez.doctor',
+    appLabel: 'Open in Doctor App',
     imagePosition: 'left',
   },
   {
@@ -69,6 +73,8 @@ const docmotezOfficialServices = [
     ],
     image: 'https://mle14q4hkq33.i.optimole.com/w:720/h:480/q:mauto/ig:avif/https://docmotez.com/wp-content/uploads/2025/01/8487126_3911465-scaled.jpg',
     fallbackBadge: 'Scheduling Hub',
+    appLink: 'https://play.google.com/store/apps/details?id=com.docmotez.patient',
+    appLabel: 'Open in Patient App',
     imagePosition: 'right',
   },
   {
@@ -84,6 +90,8 @@ const docmotezOfficialServices = [
     ],
     image: 'https://mle14q4hkq33.i.optimole.com/w:720/h:720/q:mauto/ig:avif/https://docmotez.com/wp-content/uploads/2025/01/online-doctor-flat-design-b.png',
     fallbackBadge: 'HD Telehealth',
+    appLink: 'https://play.google.com/store/apps/details?id=com.docmotez.patient',
+    appLabel: 'Open in Patient App',
     imagePosition: 'left',
   },
   {
@@ -99,6 +107,8 @@ const docmotezOfficialServices = [
     ],
     image: 'https://mle14q4hkq33.i.optimole.com/w:720/h:720/q:mauto/ig:avif/https://docmotez.com/wp-content/uploads/2025/01/16693163_5789876.jpg',
     fallbackBadge: 'Digital Rx',
+    appLink: 'https://play.google.com/store/apps/details?id=com.docmotez.doctor',
+    appLabel: 'Open in Doctor App',
     imagePosition: 'right',
   },
   {
@@ -115,6 +125,8 @@ const docmotezOfficialServices = [
     ],
     image: 'https://mle14q4hkq33.i.optimole.com/w:720/h:484/q:mauto/ig:avif/https://docmotez.com/wp-content/uploads/2024/10/vital2.png',
     fallbackBadge: 'Vital Telemetry',
+    appLink: 'https://play.google.com/store/apps/details?id=com.docmotez.patient',
+    appLabel: 'Open in Patient App',
     imagePosition: 'left',
   },
   {
@@ -131,6 +143,8 @@ const docmotezOfficialServices = [
     ],
     image: 'https://mle14q4hkq33.i.optimole.com/w:720/h:720/q:mauto/ig:avif/https://docmotez.com/wp-content/uploads/2025/01/26520466_7226832.jpg',
     fallbackBadge: 'Family Care',
+    appLink: 'https://play.google.com/store/apps/details?id=com.docmotez.patient',
+    appLabel: 'Open in Patient App',
     imagePosition: 'right',
   },
   {
@@ -150,6 +164,8 @@ const docmotezOfficialServices = [
     ],
     image: 'https://mle14q4hkq33.i.optimole.com/w:720/h:480/q:mauto/ig:avif/https://docmotez.com/wp-content/uploads/2025/01/tiny-pharmacist-with-pills-vitamins-flat-vector-illustration-doctors-writing-prescriptions-antibiotics-working-together-helping-patients-cure-pharmacy-business-drugstore-concept-b.png',
     fallbackBadge: 'Pharmacy Operations',
+    appLink: 'https://play.google.com/store/apps/details?id=com.docmotez.doctor',
+    appLabel: 'Open in Doctor App',
     imagePosition: 'left',
   },
   {
@@ -165,6 +181,8 @@ const docmotezOfficialServices = [
     ],
     image: 'https://mle14q4hkq33.i.optimole.com/w:500/h:500/q:mauto/ig:avif/https://docmotez.com/wp-content/uploads/2024/10/health1-removebg-preview-1.png',
     fallbackBadge: 'EHR Cloud System',
+    appLink: 'https://play.google.com/store/apps/details?id=com.docmotez.patient',
+    appLabel: 'Open in Patient App',
     imagePosition: 'right',
   },
   {
@@ -180,6 +198,8 @@ const docmotezOfficialServices = [
     ],
     image: 'https://mle14q4hkq33.i.optimole.com/w:612/h:510/q:mauto/ig:avif/https://docmotez.com/wp-content/uploads/2024/10/schedule.jpg',
     fallbackBadge: 'Provider Rosters',
+    appLink: 'https://play.google.com/store/apps/details?id=com.docmotez.doctor',
+    appLabel: 'Open in Doctor App',
     imagePosition: 'left',
   },
   {
@@ -195,6 +215,8 @@ const docmotezOfficialServices = [
     ],
     image: 'https://mle14q4hkq33.i.optimole.com/w:720/h:720/q:mauto/ig:avif/https://docmotez.com/wp-content/uploads/2025/01/7705999_3679441.jpg',
     fallbackBadge: 'Global Dialects',
+    appLink: 'https://play.google.com/store/apps/details?id=com.docmotez.patient',
+    appLabel: 'Open in Patient App',
     imagePosition: 'right',
   },
   {
@@ -211,6 +233,8 @@ const docmotezOfficialServices = [
     ],
     image: 'https://mle14q4hkq33.i.optimole.com/w:720/h:542/q:mauto/ig:avif/https://docmotez.com/wp-content/uploads/2025/01/people-with-mobile-phones-using-smart-voice-assistant-software-man-woman-near-screen-with-microphone-soundwaves-sound-recording-app-interface-ai-technology-concept-b.png',
     fallbackBadge: 'AI Speech Tech',
+    appLink: 'https://play.google.com/store/apps/details?id=com.docmotez.patient',
+    appLabel: 'Open in Patient App',
     imagePosition: 'left',
   },
 ]
@@ -343,13 +367,13 @@ export default function ServicesPage() {
                       </Link>
 
                       <a
-                        href="https://play.google.com/store/apps/details?id=com.docmotez.patient"
+                        href={service.appLink}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-gold-shine btn-outline-navy service-action-btn"
                       >
                         <FaGooglePlay size={14} />
-                        <span>Experience on App</span>
+                        <span>{service.appLabel}</span>
                       </a>
                     </div>
                   </div>
@@ -403,8 +427,8 @@ export default function ServicesPage() {
               </p>
 
               <div className="official-cta-button-cluster">
-                <Link href="/contact" className="btn-gold-shine btn-gold-accent cta-lg-btn">
-                  <span>CONTACT US TODAY</span>
+                <Link href="/contact" className="hero-btn-book cta-lg-btn">
+                  <span>Contact Us Today</span>
                   <ArrowRight size={18} />
                 </Link>
 
@@ -412,7 +436,7 @@ export default function ServicesPage() {
                   href="https://play.google.com/store/apps/details?id=com.docmotez.patient"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-gold-shine btn-outline-white cta-lg-btn"
+                  className="hero-btn-explore cta-lg-btn"
                 >
                   <FaGooglePlay size={18} />
                   <span>Download Mobile App</span>

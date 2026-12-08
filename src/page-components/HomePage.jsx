@@ -240,7 +240,7 @@ export default function HomePage() {
           >
             <div className="ai-appt-pill ai-appt-pill-white">GET INVOLVED</div>
             <h2 className="ai-appt-heading heading-playfair ai-appt-heading-dark">
-              AI-Powered <span className="text-gold">Appointments</span>
+              AI-Powered Appointments
             </h2>
             <p className="ai-appt-body ai-appt-body-dark">
               AI Assistant recognises related phrases in incoming messages and automatically schedules

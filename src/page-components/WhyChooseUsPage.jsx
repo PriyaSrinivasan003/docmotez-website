@@ -267,11 +267,11 @@ export default function WhyChooseUsPage() {
                     clinics modernizing their healthcare infrastructure.
                   </p>
                   <div className="s-box-btns">
-                    <Link href="/contact" className="btn-gold-shine btn-gold-accent w-full">
+                    <Link href="/contact" className="hero-btn-book w-full" style={{ justifyContent: 'center' }}>
                       <span>Schedule Clinical Discovery</span>
                       <ArrowRight size={16} />
                     </Link>
-                    <Link href="/services" className="btn-gold-shine btn-outline-white w-full">
+                    <Link href="/services" className="hero-btn-explore w-full" style={{ justifyContent: 'center' }}>
                       <span>Browse All 12 Services</span>
                     </Link>
                   </div>

@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import {
@@ -46,7 +46,6 @@ export default function ContactPage() {
     name: '',
     email: '',
     phone: '',
-    department: 'General Patient Inquiries',
     preferredMode: 'In-Clinic Appointment',
     message: '',
   })
@@ -95,7 +94,6 @@ export default function ContactPage() {
         name: '',
         email: '',
         phone: '',
-        department: 'General Patient Inquiries',
         preferredMode: 'In-Clinic Appointment',
         message: '',
       })
@@ -328,20 +326,6 @@ export default function ContactPage() {
                       />
                     </div>
 
-                    <div className="form-field">
-                      <label>Department / Purpose *</label>
-                      <select
-                        value={formData.department}
-                        onChange={(e) => setFormData({ ...formData, department: e.target.value })}
-                      >
-                        <option value="General Patient Inquiries">General Patient Inquiries</option>
-                        <option value="Appointment Booking Assistance">Appointment Booking Assistance</option>
-                        <option value="Physician Onboarding & Credentialing">Physician Onboarding & Credentialing</option>
-                        <option value="Hospital & Clinic Enterprise SaaS">Hospital & Clinic Enterprise SaaS</option>
-                        <option value="Billing & Insurance Reimbursements">Billing & Insurance Reimbursements</option>
-                        <option value="Technical App Support">Technical App Support</option>
-                      </select>
-                    </div>
                   </div>
 
                   <div className="form-field">

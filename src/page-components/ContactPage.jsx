@@ -62,7 +62,7 @@ export default function ContactPage() {
 
     try {
       const isDev = process.env.NODE_ENV === 'development'
-      const endpoint = isDev ? '/api/contact' : '/contact.php'
+      const endpoint = isDev ? '/api/contact' : '/send-message.php'
 
       let fetchOptions
       if (isDev) {
